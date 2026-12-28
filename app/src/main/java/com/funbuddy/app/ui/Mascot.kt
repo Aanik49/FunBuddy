@@ -28,7 +28,6 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.drawscope.withTransform
-import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.vector.PathParser
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -42,22 +41,15 @@ internal enum class Legs { None, Stand, Run, Jump }
 /** What the arms do. The front arm is the left one on screen. [Hold] keeps it before the body, [Both] does so with the two. */
 internal enum class Arms { Wave, Hold, Both, Pencil }
 
-/** [height] is how much of the 256-unit-wide drawing the pose needs. With a [sign] he hugs a round sign of that color. */
+/** [height] is how much of the 256-unit-wide drawing the pose needs. */
 enum class Pose(
     internal val height: Float, internal val legs: Legs = Legs.None, internal val arms: Arms = Arms.Wave,
-    internal val sign: Color? = null, internal val laughs: Boolean = false,
+    internal val laughs: Boolean = false,
 ) {
     Bust(232f), Jump(286f, Legs.Jump), Pencil(286f, Legs.Stand, Arms.Pencil), Scissors(232f), Hug(286f, Legs.Stand), Broom(232f),
-    StickerSign(286f, Legs.Stand, Arms.Hold, FunColors.Purple),
-    MemeSign(286f, Legs.Stand, Arms.Both, FunColors.Crimson, laughs = true),
-    GifSign(286f, Legs.Run, Arms.Hold, FunColors.Blue),
     Cut(286f, Legs.Stand), FilmRun(286f, Legs.Run, Arms.Hold), Laugh(286f, Legs.Stand, Arms.Both, laughs = true), Run(286f, Legs.Run),
     Camera(232f, arms = Arms.Hold), Letter(232f, arms = Arms.Hold), Picture(232f, arms = Arms.Hold), Film(232f, arms = Arms.Hold),
 }
-
-/** Middle and radius of the sign a pose holds, in units of the drawing. */
-internal val SignCenter = Offset(130f, 194f)
-internal const val SIGN_RADIUS = 50f
 
 private const val W = 256f
 private const val LINE = 5.5f
@@ -142,11 +134,6 @@ fun Mascot(modifier: Modifier = Modifier, pose: Pose = Pose.Bust, glow: Boolean 
                 backArm(Glow, GLOW)
                 torso(Glow, GLOW)
             }
-            if (pose == Pose.StickerSign) withTransform({
-                rotate(-swing, Offset(196f, 130f))
-                translate(130f, -18f)
-                scale(0.52f, 0.52f, Offset.Zero)
-            }) { pencil() }
             if (pose.legs == Legs.Run) motionLines()
             if (waves || pose.arms == Arms.Hold) {
                 backArm(Outline, LINE)
@@ -188,14 +175,11 @@ fun Mascot(modifier: Modifier = Modifier, pose: Pose = Pose.Bust, glow: Boolean 
             drawPath(tongue, Color(0xFFFF2A22))
             drawPath(mouth, Color(0xFF7A1E08), style = Stroke(2f, join = StrokeJoin.Round))
 
-            if (pose.sign != null) sign(pose.sign)
-            if (pose.sign != null || pose.arms == Arms.Both) {
+            if (pose.arms == Arms.Both) {
                 limb(Outline, 36f + LINE, Offset(76f, 156f), Offset(46f, 190f), Offset(76f, 208f))
                 limb(Skin, 36f, Offset(78f, 148f), Offset(46f, 190f), Offset(76f, 208f))
-                if (pose.arms == Arms.Both) {
-                    limb(Outline, 36f + LINE, Offset(190f, 154f), Offset(216f, 188f), Offset(184f, 208f))
-                    limb(Skin, 36f, Offset(188f, 146f), Offset(216f, 188f), Offset(184f, 208f))
-                }
+                limb(Outline, 36f + LINE, Offset(190f, 154f), Offset(216f, 188f), Offset(184f, 208f))
+                limb(Skin, 36f, Offset(188f, 146f), Offset(216f, 188f), Offset(184f, 208f))
             }
 
             when (pose) {
@@ -303,11 +287,6 @@ private fun DrawScope.pencil() = withTransform({
     tip(edge, 19.5f, 79f)
     tip(Color(0xFFFFE2B4), 16.5f, 81f)
     tip(FunColors.Navy, 6f, 102f)
-}
-
-private fun DrawScope.sign(color: Color) {
-    drawCircle(lerp(color, FunColors.Navy, 0.35f), SIGN_RADIUS + LINE / 2, SignCenter)
-    drawCircle(Brush.verticalGradient(listOf(lerp(color, Color.White, 0.22f), color), SignCenter.y - SIGN_RADIUS, SignCenter.y + SIGN_RADIUS), SIGN_RADIUS, SignCenter)
 }
 
 /** The front arm carries a [thing], which rocks a little. The arm goes behind it and the fist closes over it at [grip]. */

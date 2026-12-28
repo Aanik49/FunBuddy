@@ -35,9 +35,18 @@ class LibraryTest {
 
     @Test
     fun bigHeartFillsStepByStep() {
-        assertEquals(0.6f, Badge.BigHeart.progress(Made(), 3), 0.001f)
-        assertEquals(1f, Badge.BigHeart.progress(Made(), 9), 0.001f)
-        assertEquals(0f, Badge.Sticker.progress(Made(), 9), 0.001f)
+        assertEquals(3, Badge.BigHeart.count(Made(), 3))
+        assertEquals(5, Badge.BigHeart.count(Made(), 9))
+        assertEquals(0, Badge.Sticker.count(Made(), 9))
+        assertTrue(Badge.StickerKing.earned(Made(stickers = 10), 0))
+        assertEquals(24, Badge.Legend.count(Made(10, 9, 5), 9))
+        assertTrue(Badge.Legend.earned(Made(10, 9, 6), 0))
+    }
+
+    @Test
+    fun earnedBadgesStandFirstOnTheRoad() {
+        assertEquals(Badge.Sticker, badgeRoad(Made(), 4).first())
+        assertEquals(listOf(Badge.Gif, Badge.BigHeart, Badge.Sticker, Badge.Meme, Badge.StickerKing, Badge.Legend), badgeRoad(Made(gifs = 2), 5))
     }
 
     @Test

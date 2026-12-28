@@ -204,7 +204,7 @@ private fun MainScreen(
                             Tab.Gifs -> GifsPage(store, gifs, settings) { open(Tool.GifMaker.label) }
                             Tab.Profile -> ProfilePage(
                                 store, maker.works.stickers, memes.shelf.finished, gifs.shelf.finished, { tab = it }, settings,
-                            ) { open(Tool.StickerKeyboard.label) }
+                            ) { open(it.label) }
                         }
                     }
                 }

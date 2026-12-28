@@ -18,6 +18,10 @@ class Store(context: Context) {
     var name by mutableStateOf(prefs.getString("name", null))
         private set
 
+    /** The picture on the profile. */
+    var buddy by mutableStateOf(prefs.getString("buddy", null).let { saved -> BuddyLook.entries.find { it.name == saved } } ?: BuddyLook.Waves)
+        private set
+
     /** Ids of stickers sent from the keyboard, newest first. */
     var recent by mutableStateOf(prefs.getString("recent", null).orEmpty().split(',').filter { it.isNotEmpty() })
         private set
@@ -47,6 +51,11 @@ class Store(context: Context) {
     fun forget(ids: Collection<String>) {
         favorites = favorites - ids.toSet()
         prefs.edit().putStringSet("favorites", favorites).apply()
+    }
+
+    fun pick(choice: BuddyLook) {
+        buddy = choice
+        prefs.edit().putString("buddy", choice.name).apply()
     }
 
     fun rename(input: String) {

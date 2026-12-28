@@ -6,7 +6,7 @@
 |---|---|---|
 | 1 | Project, brand, theme, mascot | Done |
 | 2 | Splash, onboarding, home, navigation | Done. Onboarding pages 2 and 3 follow `art/mockups/onboarding_2_3.png`, approved 2026-12-28. The Home body was redesigned later from `home_body_3_ideas.png`: cards of A, My Creations on the string of B |
-| 3 | My Stickers, Memes, GIFs, Profile (UI) | Done. Follows `art/mockups/stickers_memes.png` and `gifs_profile.png`, approved 2026-12-28. Profile was redesigned later from `profile_full.png`: Buddies hold the counts, newest creations, medals with progress. My Stickers and Memes got new bodies later from `library_3_ideas.png`: glossy pack cards of B, taped photos of A. GIFs from `gifs_3_ideas.png`: the big TV of B, film strips and tickets of A |
+| 3 | My Stickers, Memes, GIFs, Profile (UI) | Done. Follows `art/mockups/stickers_memes.png` and `gifs_profile.png`, approved 2026-12-28. Profile was redesigned later from `profile_ribbon_full.png`: one ribbon runs from the name through counts, newest creations and badges to the next badge. My Stickers and Memes got new bodies later from `library_3_ideas.png`: glossy pack cards of B, taped photos of A. GIFs from `gifs_3_ideas.png`: the big TV of B, film strips and tickets of A |
 | 4 | Sticker Maker and packs, Bangla and English | Done. Follows `art/mockups/maker_start_cutout.png` and `maker_decorate_save.png`, approved 2026-12-28. The start pages of all three makers were redesigned later: cards of `maker_start_a.png`, hills of `maker_start_b.png` |
 | 5 | Sticker keyboard and setup wizard | Done. Follows `art/mockups/keyboard_setup.png` and `keyboard_chat.png`, approved 2026-12-28. The setup page was redesigned later: design B, the path, of `keyboard_setup_3_ideas.png` |
 | 6 | Meme Creator, Bangla and English | Done. Follows `art/mockups/meme_start_edit.png` and `meme_layout_ready.png`, approved 2026-12-28 |
@@ -32,11 +32,12 @@ Still to come from the owner: the privacy policy link. It gets its own row in `u
 
 - `MainActivity.kt`: which screen shows, and whether onboarding was seen.
 - `ui/Mascot.kt`: Buddy, traced from the approved pictures and drawn in code so the arms wave and the
-  eyes blink at any size. `Pose` lists the poses and what legs and arms do in each;
-  the `...Sign` ones hold a round sign that Profile writes a count on.
+  eyes blink at any size. `Pose` lists the poses and what legs and arms do in each.
+- `ui/ProfilePage.kt`: Profile. `ui/Ribbon.kt` draws the ribbon that ties its parts together, `ui/BadgeRibbon.kt` has the badges and the next goal, `ui/BuddySheet.kt` picks the
+  picture and name. Its Buddies and medals are pictures, cut from `art/gemini` with `tools/cut_sticker_sheet.py`.
 - `ui/Decor.kt`: sun rays, sticker stars, floating and press effects, with `BuddyHills` and `WorkHills` for the end of a page. `HillPage` in
   `ui/maker/MakerParts.kt` puts them at the bottom of the screen. `ui/maker/StartCard.kt`: the big cards of the makers.
-- `data/Library.kt`: starter stickers, memes and GIFs, filters, badges. `data/Store.kt`: saved name,
+- `data/Library.kt`: starter stickers, memes and GIFs, filters, badges. `data/Store.kt`: saved name, profile picture,
   favorites, recent stickers, the buzz switch and the onboarding flag; the only place that touches preferences.
 - `data/Works.kt`: the only owner of the user's stickers, packs and unfinished stickers. `data/Creations.kt`: the
   same for finished and unfinished memes and GIFs, one object for each. All save through `data/Shelf.kt`.

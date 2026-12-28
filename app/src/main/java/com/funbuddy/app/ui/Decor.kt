@@ -6,6 +6,7 @@ import android.os.VibrationAttributes
 import android.os.VibrationEffect
 import android.os.Vibrator
 import android.view.View
+import androidx.annotation.DrawableRes
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.animateFloat
@@ -15,6 +16,7 @@ import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -37,6 +39,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -51,13 +54,16 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeJoin
+import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.TextStyle
@@ -65,8 +71,11 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
+import com.funbuddy.app.R
 import com.funbuddy.app.funBuddy
 import kotlin.math.PI
+import kotlin.math.abs
+import kotlin.math.atan
 import kotlin.math.cos
 import kotlin.math.hypot
 import kotlin.math.sin
@@ -277,6 +286,44 @@ fun BuddyHills(buddy: Dp = 146.dp) {
 
 /** How deep the back one of the [hills] lies at [x], both in parts of the whole. */
 private fun dip(x: Float) = 1.2f * x * (1 - x)
+
+/** A small Buddy on [PlayHills]: [at] is his place from the left, [roam] how far he runs from there, [hop] how high he jumps. */
+private class Player(@DrawableRes val art: Int, val at: Float, val roam: Float = 0f, val hop: Dp = 0.dp, val tilt: Float = 0f)
+
+private val Players = listOf(
+    Player(R.drawable.buddy_runs, 0.1f, roam = 0.13f, hop = 5.dp, tilt = 5f), Player(R.drawable.buddy_sits, 0.42f, tilt = 6f),
+    Player(R.drawable.buddy_jumps, 0.64f, hop = 24.dp), Player(R.drawable.buddy_dances, 0.85f, hop = 3.dp, tilt = 11f),
+)
+
+/** Ground for the end of Profile, with small Buddies who play on its edge. */
+@Composable
+fun PlayHills(modifier: Modifier = Modifier) {
+    val time by rememberInfiniteTransition(label = "play").animateFloat(
+        0f, 1f, infiniteRepeatable(tween(4000, easing = LinearEasing)), label = "time",
+    )
+    val sky = 52.dp
+    val buddy = 54.dp
+    // Only decoration, so screen readers skip it.
+    Box(modifier.fillMaxWidth().height(sky + bottomBarSpace() + 56.dp).clearAndSetSemantics { }) {
+        Canvas(Modifier.matchParentSize()) { hills(sky.toPx()) }
+        var wide by remember { mutableIntStateOf(0) }
+        val ground = bottomBarSpace() + 56.dp
+        Box(Modifier.fillMaxWidth().onSizeChanged { wide = it.width })
+        for (player in Players) Image(
+            painterResource(player.art), null,
+            Modifier.size(buddy).graphicsLayer {
+                val turn = time * 2 * PI.toFloat()
+                val x = player.at + player.roam * (1 - cos(turn)) / 2
+                val slope = 1.2f * (1 - 2 * x) * ground.toPx() / wide.coerceAtLeast(1)
+                transformOrigin = TransformOrigin(0.5f, 1f)
+                translationX = wide * x - size.width / 2
+                translationY = sky.toPx() + ground.toPx() * dip(x) - size.height + 4.dp.toPx() - player.hop.toPx() * abs(sin(2 * turn))
+                rotationZ = Math.toDegrees(atan(slope).toDouble()).toFloat() + player.tilt * sin(2 * turn)
+                if (player.roam > 0f && sin(turn) < 0) scaleX = -1f // on his way back
+            },
+        )
+    }
+}
 
 /** Ground in the [color] of a maker, for the end of its start page. A full Buddy stands on it and does the work of that maker. */
 @Composable

@@ -1,5 +1,6 @@
 package com.funbuddy.app.ui
 
+import android.content.Intent
 import android.os.Vibrator
 import android.text.format.Formatter
 import androidx.annotation.DrawableRes
@@ -56,6 +57,7 @@ fun SettingsScreen(
     var about by rememberSaveable { mutableStateOf(false) }
     val view = LocalView.current
     val context = LocalContext.current
+    val shareText = stringResource(R.string.share_text)
     val canBuzz = remember { context.getSystemService(Vibrator::class.java).hasVibrator() } // most tablets cannot
     LaunchedEffect(Unit) { storage.measure() }
 
@@ -88,6 +90,11 @@ fun SettingsScreen(
                 )
             }
             WhiteCard(Modifier.popIn(1)) {
+                SettingRow(R.drawable.ic_share, FunColors.Pink, R.string.share_app) {
+                    val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, shareText)
+                    context.startActivity(Intent.createChooser(send, null))
+                }
+                Line()
                 SettingRow(R.drawable.ic_star, FunColors.Sun, R.string.welcome_again, onClick = onWelcome)
                 Line()
                 SettingRow(R.drawable.ic_info, FunColors.Navy, R.string.about) { about = true }

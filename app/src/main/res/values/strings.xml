@@ -138,13 +138,16 @@
     <string name="pause">Pause</string>
     <string name="next_gif">Next GIF</string>
     <string name="default_name">Buddy Fan</string>
-    <string name="edit_name">Edit name</string>
+    <string name="edit_profile">Edit profile</string>
+    <string name="pick_buddy">Pick your Buddy</string>
+    <string name="art_waves">Buddy waving</string>
     <string name="your_name">Your name</string>
     <string name="save">Save</string>
     <string name="cancel">Cancel</string>
     <string name="stat_stickers">Stickers</string>
     <string name="badges">Badges</string>
     <string name="latest">Latest</string>
+    <string name="make_something">Make something new</string>
     <string name="badge_heart">Big Heart</string>
     <string name="badge_heart_how">Mark 5 favorites.</string>
     <string name="badge_sticker">Sticker Star</string>
@@ -153,9 +156,29 @@
     <string name="badge_meme_how">Make your first meme.</string>
     <string name="badge_gif">GIF Hero</string>
     <string name="badge_gif_how">Make your first GIF.</string>
+    <string name="badge_king">Sticker King</string>
+    <string name="badge_king_how">Make 10 stickers.</string>
+    <string name="badge_legend">Fun Legend</string>
+    <string name="badge_legend_how">Make 25 stickers, memes or GIFs in all.</string>
     <string name="earned">Earned!</string>
     <string name="locked">Locked</string>
-    <string name="keyboard_setup">Sticker Keyboard Setup</string>
+    <string name="count_of">%1$d of %2$d</string>
+    <string name="next_badge">Next badge</string>
+    <plurals name="favorites_to_go">
+        <item quantity="one">%d more favorite to go</item>
+        <item quantity="other">%d more favorites to go</item>
+    </plurals>
+    <plurals name="stickers_to_go">
+        <item quantity="one">%d more sticker to go</item>
+        <item quantity="other">%d more stickers to go</item>
+    </plurals>
+    <plurals name="creations_to_go">
+        <item quantity="one">%d more creation to go</item>
+        <item quantity="other">%d more creations to go</item>
+    </plurals>
+    <string name="pick_favorites">Pick favorites</string>
+    <string name="keep_making">Keep making</string>
+    <string name="all_badges">You won every badge!</string>
     <string name="share_app">Share Fun Buddy</string>
     <string name="share_text">I make stickers, memes and GIFs with Fun Buddy!</string>
     <string name="about">About</string>

@@ -1,6 +1,7 @@
 package com.funbuddy.app.data
 
 import androidx.annotation.DrawableRes
+import androidx.annotation.PluralsRes
 import androidx.annotation.StringRes
 import com.funbuddy.app.R
 import com.funbuddy.app.maker.Motion
@@ -227,18 +228,40 @@ fun <T : Item> visible(starters: List<T>, mine: List<T>, filter: Filter, favorit
 /** How many things the user has made. Starter content never counts. */
 data class Made(val stickers: Int = 0, val memes: Int = 0, val gifs: Int = 0)
 
-private const val BIG_HEART = 5
+/** [toGo] says how many are left, for badges that need more than one. */
+enum class Badge(
+    @StringRes val label: Int, @StringRes val how: Int, @DrawableRes val art: Int, private val done: (Made, Int) -> Int,
+    val needed: Int = 1, @PluralsRes val toGo: Int? = null,
+) {
+    Sticker(R.string.badge_sticker, R.string.badge_sticker_how, R.drawable.badge_sticker, { made, _ -> made.stickers }),
+    Meme(R.string.badge_meme, R.string.badge_meme_how, R.drawable.badge_meme, { made, _ -> made.memes }),
+    Gif(R.string.badge_gif, R.string.badge_gif_how, R.drawable.badge_gif, { made, _ -> made.gifs }),
+    BigHeart(R.string.badge_heart, R.string.badge_heart_how, R.drawable.badge_heart, { _, favorites -> favorites }, 5, R.plurals.favorites_to_go),
+    StickerKing(R.string.badge_king, R.string.badge_king_how, R.drawable.badge_crown, { made, _ -> made.stickers }, 10, R.plurals.stickers_to_go),
+    Legend(
+        R.string.badge_legend, R.string.badge_legend_how, R.drawable.badge_trophy,
+        { made, _ -> made.stickers + made.memes + made.gifs }, 25, R.plurals.creations_to_go,
+    );
 
-enum class Badge(@StringRes val label: Int, @StringRes val how: Int, val color: Long, private val done: (Made, Int) -> Int, private val needed: Int = 1) {
-    BigHeart(R.string.badge_heart, R.string.badge_heart_how, 0xFFFF4D7E, { _, favorites -> favorites }, BIG_HEART),
-    Sticker(R.string.badge_sticker, R.string.badge_sticker_how, 0xFFFFB414, { made, _ -> made.stickers }),
-    Meme(R.string.badge_meme, R.string.badge_meme_how, 0xFF35B2F2, { made, _ -> made.memes }),
-    Gif(R.string.badge_gif, R.string.badge_gif_how, 0xFF8E6BE8, { made, _ -> made.gifs });
+    /** How many of the [needed] things are done. */
+    fun count(made: Made, favorites: Int) = done(made, favorites).coerceAtMost(needed)
 
-    /** How much of the way is done, 0 to 1. */
-    fun progress(made: Made, favorites: Int) = (done(made, favorites).toFloat() / needed).coerceAtMost(1f)
+    fun earned(made: Made, favorites: Int) = count(made, favorites) >= needed
+}
 
-    fun earned(made: Made, favorites: Int) = progress(made, favorites) >= 1f
+/** The badges as they stand along the road: earned ones first, then the ones to win. */
+fun badgeRoad(made: Made, favorites: Int): List<Badge> = Badge.entries.sortedByDescending { it.earned(made, favorites) }
+
+/** The pictures a user can pick for the profile. Saved by name, so never rename one. */
+enum class BuddyLook(@DrawableRes val art: Int, @StringRes val label: Int) {
+    Waves(R.drawable.buddy_waves, R.string.art_waves),
+    Laughs(R.drawable.sticker_laugh, R.string.art_laugh),
+    Loves(R.drawable.sticker_love, R.string.art_love),
+    ThumbsUp(R.drawable.sticker_thumbs_up, R.string.art_thumbs_up),
+    Sleeps(R.drawable.sticker_sleep, R.string.art_sleep),
+    Cries(R.drawable.sticker_cry, R.string.art_cry),
+    Kitten(R.drawable.sticker_cool_kitten, R.string.art_kitten),
+    Puppy(R.drawable.sticker_happy_puppy, R.string.art_puppy),
 }
 
 /** What the user finished last, newest first, at most [most]. Reads file times, so call it off the main thread. */
