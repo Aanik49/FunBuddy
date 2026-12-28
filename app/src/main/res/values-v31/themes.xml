@@ -1,0 +1,8 @@
+<resources>
+    <!-- The system splash is a plain sun-yellow frame, so it melts into our animated one. -->
+    <style name="Theme.FunBuddy" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/sun</item>
+        <item name="android:windowSplashScreenBackground">@color/sun</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@android:color/transparent</item>
+    </style>
+</resources>

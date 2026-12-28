@@ -1,0 +1,5 @@
+<resources>
+    <style name="Theme.FunBuddy" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/sun</item>
+    </style>
+</resources>

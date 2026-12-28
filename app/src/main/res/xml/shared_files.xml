@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Only finished stickers, memes and GIFs can be shared. Photos and unfinished work stay private. -->
+<paths>
+    <files-path name="stickers" path="stickers/" />
+    <files-path name="memes" path="memes/" />
+    <files-path name="gifs" path="gifs/" />
+    <cache-path name="shared" path="shared/" />
+</paths>
