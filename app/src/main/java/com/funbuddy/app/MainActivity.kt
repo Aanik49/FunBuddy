@@ -31,7 +31,6 @@ import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import com.funbuddy.app.data.Made
 import com.funbuddy.app.data.StorageModel
 import com.funbuddy.app.data.Store
 import com.funbuddy.app.maker.GifModel
@@ -195,16 +194,16 @@ private fun MainScreen(
                     tabs.SaveableStateProvider(current) {
                         when (current) {
                             Tab.Home -> HomeScreen(
-                                mine = maker.works.stickers,
+                                maker.works.stickers, memes.shelf.finished + gifs.shelf.finished,
                                 onTool = { open(it.label) },
                                 onSettings = settings,
-                                onSeeAll = { tab = Tab.Stickers },
+                                onTab = { tab = it },
                             )
                             Tab.Stickers -> StickersPage(store, maker, pack, { pack = it }, settings) { open(Tool.StickerMaker.label) }
                             Tab.Memes -> MemesPage(store, memes, settings) { open(Tool.MemeCreator.label) }
                             Tab.Gifs -> GifsPage(store, gifs, settings) { open(Tool.GifMaker.label) }
                             Tab.Profile -> ProfilePage(
-                                store, Made(maker.works.stickers.size, memes.shelf.finished.size, gifs.shelf.finished.size), settings,
+                                store, maker.works.stickers, memes.shelf.finished, gifs.shelf.finished, { tab = it }, settings,
                             ) { open(Tool.StickerKeyboard.label) }
                         }
                     }

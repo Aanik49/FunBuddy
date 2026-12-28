@@ -115,12 +115,23 @@ data class Made(val stickers: Int = 0, val memes: Int = 0, val gifs: Int = 0)
 
 private const val BIG_HEART = 5
 
-enum class Badge(@StringRes val label: Int, @StringRes val how: Int, val color: Long, val earned: (Made, Int) -> Boolean) {
-    BigHeart(R.string.badge_heart, R.string.badge_heart_how, 0xFFFF4D7E, { _, favorites -> favorites >= BIG_HEART }),
-    Sticker(R.string.badge_sticker, R.string.badge_sticker_how, 0xFFFFB414, { made, _ -> made.stickers > 0 }),
-    Meme(R.string.badge_meme, R.string.badge_meme_how, 0xFF35B2F2, { made, _ -> made.memes > 0 }),
-    Gif(R.string.badge_gif, R.string.badge_gif_how, 0xFF8E6BE8, { made, _ -> made.gifs > 0 }),
+enum class Badge(@StringRes val label: Int, @StringRes val how: Int, val color: Long, private val done: (Made, Int) -> Int, private val needed: Int = 1) {
+    BigHeart(R.string.badge_heart, R.string.badge_heart_how, 0xFFFF4D7E, { _, favorites -> favorites }, BIG_HEART),
+    Sticker(R.string.badge_sticker, R.string.badge_sticker_how, 0xFFFFB414, { made, _ -> made.stickers }),
+    Meme(R.string.badge_meme, R.string.badge_meme_how, 0xFF35B2F2, { made, _ -> made.memes }),
+    Gif(R.string.badge_gif, R.string.badge_gif_how, 0xFF8E6BE8, { made, _ -> made.gifs });
+
+    /** How much of the way is done, 0 to 1. */
+    fun progress(made: Made, favorites: Int) = (done(made, favorites).toFloat() / needed).coerceAtMost(1f)
+
+    fun earned(made: Made, favorites: Int) = progress(made, favorites) >= 1f
 }
+
+/** What the user finished last, newest first, at most [most]. Reads file times, so call it off the main thread. */
+fun latest(stickers: List<MySticker>, creations: List<Creation>, most: Int): List<Item> =
+    (stickers.map { it to it.file } + creations.map { it to it.file })
+        .map { (item, file) -> item to file.lastModified() }
+        .sortedByDescending { it.second }.take(most).map { it.first }
 
 const val NAME_MAX = 20
 

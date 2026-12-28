@@ -28,6 +28,7 @@ import com.funbuddy.app.maker.MemeModel
 import com.funbuddy.app.maker.ProjectStep
 import com.funbuddy.app.ui.FileImage
 import com.funbuddy.app.ui.FunColors
+import com.funbuddy.app.ui.Pose
 import com.funbuddy.app.ui.bouncyClick
 import com.funbuddy.app.ui.popIn
 
@@ -38,7 +39,7 @@ fun MemeScreen(model: MemeModel, stickers: List<MySticker>, onClose: () -> Unit,
         when (step) {
             ProjectStep.Start -> StartPage(
                 model, R.string.meme_creator, R.string.pick_photos_body, R.string.start_with_picture, R.string.unfinished_meme,
-                R.string.delete_meme_draft_ask, Grid.Four.slots, back, model::pick,
+                R.string.delete_meme_draft_ask, Grid.Four.slots, Pose.Picture, Pose.Laugh, back, model::pick,
             ) {
                 StarterMemes.chunked(2).forEachIndexed { i, pair ->
                     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {

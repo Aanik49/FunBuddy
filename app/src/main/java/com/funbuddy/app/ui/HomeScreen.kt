@@ -1,6 +1,5 @@
 package com.funbuddy.app.ui
 
-import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
@@ -9,9 +8,11 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -22,8 +23,10 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -36,36 +39,36 @@ import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.funbuddy.app.R
+import com.funbuddy.app.data.Creation
 import com.funbuddy.app.data.MySticker
 
-enum class Tool(@StringRes val label: Int, @DrawableRes val icon: Int, val color: Color) {
-    StickerMaker(R.string.sticker_maker, R.drawable.ic_sticker_maker, FunColors.Purple),
-    StickerKeyboard(R.string.sticker_keyboard, R.drawable.ic_keyboard, FunColors.Green),
-    MemeCreator(R.string.meme_creator, R.drawable.ic_meme, FunColors.Crimson),
-    GifMaker(R.string.gif_maker, R.drawable.ic_play, FunColors.Blue),
+private const val LATEST = 8
+
+enum class Tool(@StringRes val label: Int, val color: Color) {
+    StickerMaker(R.string.sticker_maker, FunColors.Purple),
+    MemeCreator(R.string.meme_creator, FunColors.Crimson),
+    GifMaker(R.string.gif_maker, FunColors.Blue),
+    StickerKeyboard(R.string.sticker_keyboard, FunColors.Green),
 }
 
-// Starter art fills the places the user has not filled yet.
-private val Starters = listOf(
-    Triple(R.drawable.sticker_cool_kitten, R.string.art_kitten, Color(0xFF3FD0E0)),
-    Triple(R.drawable.sticker_happy_puppy, R.string.art_puppy, Color(0xFFB98A5E)),
-    Triple(R.drawable.sticker_good_vibes, R.string.art_good_vibes, Color(0xFFFFD766)),
-)
-
 @Composable
-fun HomeScreen(mine: List<MySticker>, onTool: (Tool) -> Unit, onSettings: () -> Unit, onSeeAll: () -> Unit) {
+fun HomeScreen(
+    stickers: List<MySticker>, creations: List<Creation>, onTool: (Tool) -> Unit, onSettings: () -> Unit, onTab: (Tab) -> Unit,
+) {
     BoxWithConstraints(Modifier.fillMaxSize().background(FunColors.Cream)) {
         val scroll = rememberScrollState()
         val headerPx = with(LocalDensity.current) { 200.dp.toPx() }
         val pastHeader by remember { derivedStateOf { scroll.value > headerPx } }
-        val columns = if (maxWidth >= 600.dp) 4 else 2
+        val wide = maxWidth >= 600.dp
+        val newest = rememberLatest(stickers, creations, LATEST)
         Column(Modifier.fillMaxSize().verticalScroll(scroll)) {
             Header(onSettings)
             Column(
@@ -75,30 +78,25 @@ fun HomeScreen(mine: List<MySticker>, onTool: (Tool) -> Unit, onSettings: () -> 
                     .padding(horizontal = 18.dp, vertical = 16.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                Tool.entries.chunked(columns).forEach { row ->
-                    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                        row.forEach { tool -> ToolTile(tool, Modifier.weight(1f)) { onTool(tool) } }
-                    }
+                if (wide) CardRow {
+                    StickerCard(Modifier.weight(2f).fillMaxHeight(), onTool)
+                    HalfCards(onTool)
+                } else {
+                    StickerCard(Modifier.fillMaxWidth(), onTool)
+                    CardRow { HalfCards(onTool) }
                 }
-                Row(Modifier.fillMaxWidth().padding(top = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                KeyboardCard(onTool)
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     Text(stringResource(R.string.my_creations), Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
                     Text(
                         stringResource(R.string.see_all) + "  ›",
                         style = MaterialTheme.typography.titleMedium,
-                        modifier = Modifier.bouncyClick(onSeeAll).padding(start = 16.dp, top = 13.dp, bottom = 13.dp),
+                        // Profile leads to all three kinds; with nothing made yet there is more to see on My Stickers.
+                        modifier = Modifier.bouncyClick { onTab(if (newest.isNullOrEmpty()) Tab.Stickers else Tab.Profile) }
+                            .padding(start = 16.dp, top = 13.dp, bottom = 13.dp),
                     )
                 }
-                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    val newest = mine.take(Starters.size)
-                    newest.forEach { StickerImage(it, Modifier.weight(1f).creation(FunColors.SunLight, onSeeAll)) }
-                    Starters.drop(newest.size).forEach { (art, label, color) ->
-                        Image(
-                            painterResource(art),
-                            contentDescription = stringResource(label),
-                            modifier = Modifier.weight(1f).creation(color, onSeeAll),
-                        )
-                    }
-                }
+                PhotoLine(newest, Modifier.offset(y = (-16).dp).bleed(18.dp), onTab)
             }
             Spacer(Modifier.height(bottomBarSpace() - 22.dp))
         }
@@ -106,8 +104,61 @@ fun HomeScreen(mine: List<MySticker>, onTool: (Tool) -> Unit, onSettings: () -> 
     }
 }
 
-private fun Modifier.creation(color: Color, onClick: () -> Unit) =
-    aspectRatio(1f).bouncyClick(onClick).background(color, RoundedCornerShape(20.dp)).padding(8.dp)
+/** What all tool cards share: they pop in one by one, squash under the finger and shine in turn. */
+private fun Modifier.toolCard(tool: Tool, shade: Float = 0.15f, light: Float = 0.25f, onTool: (Tool) -> Unit) =
+    popIn(tool.ordinal).bouncyClick { onTool(tool) }.glossy(tool.color, shade, light).shine(tool.ordinal * 0.2f)
+
+/** Exact size for a Buddy in [pose]: an aspect ratio alone would make [CardRow] too high. */
+private fun Modifier.buddy(width: Dp, pose: Pose) = size(width, width * (pose.height / 256f))
+
+/** Cards side by side, all as high as the highest. */
+@Composable
+private fun CardRow(cards: @Composable RowScope.() -> Unit) = Row(Modifier.height(IntrinsicSize.Min), Arrangement.spacedBy(12.dp), content = cards)
+
+@Composable
+private fun RowScope.HalfCards(onTool: (Tool) -> Unit) {
+    HalfCard(Tool.MemeCreator, Pose.Laugh, Modifier.weight(1f).fillMaxHeight(), onTool)
+    HalfCard(Tool.GifMaker, Pose.FilmRun, Modifier.weight(1f).fillMaxHeight(), onTool)
+}
+
+@Composable
+private fun StickerCard(modifier: Modifier, onTool: (Tool) -> Unit) {
+    val tool = Tool.StickerMaker
+    Box(modifier.toolCard(tool, onTool = onTool).heightIn(min = 126.dp)) {
+        Mascot(Modifier.align(Alignment.BottomEnd).offset((-14).dp, 26.dp).buddy(128.dp, Pose.Cut).clearAndSetSemantics { }, Pose.Cut)
+        Column(Modifier.align(Alignment.CenterStart).padding(start = 20.dp, end = 146.dp, top = 12.dp, bottom = 12.dp), Arrangement.spacedBy(10.dp)) {
+            Text(stringResource(tool.label), style = MaterialTheme.typography.headlineSmall, color = Color.White)
+            Icon(
+                painterResource(R.drawable.ic_plus), null,
+                Modifier.size(38.dp).background(Color.White, CircleShape).padding(8.dp), tint = tool.color,
+            )
+        }
+    }
+}
+
+@Composable
+private fun HalfCard(tool: Tool, buddy: Pose, modifier: Modifier, onTool: (Tool) -> Unit) = Column(
+    modifier.toolCard(tool, light = 0f, onTool = onTool).heightIn(min = 126.dp).padding(8.dp),
+    Arrangement.SpaceBetween, Alignment.CenterHorizontally,
+) {
+    Mascot(
+        Modifier.buddy(80.dp, buddy).floating(tool.ordinal * 0.3f, rise = 2.dp, tilt = 3f).clearAndSetSemantics { }, buddy,
+    )
+    Text(stringResource(tool.label), style = MaterialTheme.typography.titleLarge, color = Color.White, textAlign = TextAlign.Center)
+}
+
+@Composable
+private fun KeyboardCard(onTool: (Tool) -> Unit) {
+    val tool = Tool.StickerKeyboard
+    Row(
+        Modifier.fillMaxWidth().toolCard(tool, 0.25f, 0f, onTool).heightIn(min = 60.dp).padding(horizontal = 18.dp, vertical = 6.dp),
+        Arrangement.spacedBy(14.dp), Alignment.CenterVertically,
+    ) {
+        Image(painterResource(R.drawable.ic_keyboard), null, Modifier.size(44.dp).floating(0.5f, rise = 2.dp, tilt = 4f))
+        Text(stringResource(tool.label), Modifier.weight(1f), style = MaterialTheme.typography.titleLarge, color = Color.White)
+        Text("›", style = MaterialTheme.typography.headlineSmall, color = Color.White)
+    }
+}
 
 @Composable
 private fun Header(onSettings: () -> Unit) = Box(Modifier.fillMaxWidth().clipToBounds()) {
@@ -152,24 +203,4 @@ private fun SpeechBubble(modifier: Modifier) = Box(modifier) {
         Text(stringResource(R.string.hello_bold), style = MaterialTheme.typography.titleLarge)
         Text(stringResource(R.string.hello_rest), style = MaterialTheme.typography.bodyLarge)
     }
-}
-
-@Composable
-private fun ToolTile(tool: Tool, modifier: Modifier, onClick: () -> Unit) = Column(
-    modifier
-        .bouncyClick(onClick)
-        .background(Brush.linearGradient(listOf(lerp(tool.color, Color.White, 0.14f), tool.color)), RoundedCornerShape(24.dp))
-        .heightIn(min = 148.dp)
-        .padding(10.dp),
-    horizontalAlignment = Alignment.CenterHorizontally,
-    verticalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterVertically),
-) {
-    Image(painterResource(tool.icon), null, Modifier.size(62.dp).floating(tool.ordinal * 0.25f, rise = 3.dp, tilt = 4f))
-    Text(
-        // Two words, two lines, as in the mock.
-        stringResource(tool.label).replace(' ', '\n'),
-        style = MaterialTheme.typography.titleLarge,
-        color = Color.White,
-        textAlign = TextAlign.Center,
-    )
 }

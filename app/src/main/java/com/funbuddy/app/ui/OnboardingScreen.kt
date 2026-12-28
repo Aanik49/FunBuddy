@@ -38,9 +38,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -173,17 +171,4 @@ private fun Dots(current: Int, gap: Dp) {
 }
 
 @Composable
-private fun Hills() = Canvas(Modifier.fillMaxSize()) {
-    fun hill(color: Brush, from: Float, bend: Float, to: Float) = drawPath(
-        Path().apply {
-            moveTo(0f, size.height * from)
-            quadraticTo(size.width * 0.45f, size.height * bend, size.width, size.height * to)
-            lineTo(size.width, size.height)
-            lineTo(0f, size.height)
-            close()
-        },
-        color,
-    )
-    hill(Brush.horizontalGradient(listOf(FunColors.Sun, FunColors.SunLight)), 0.9f, 0.96f, 0.9f)
-    hill(Brush.horizontalGradient(listOf(FunColors.SunDeep, FunColors.Sun)), 0.93f, 0.95f, 1f)
-}
+private fun Hills() = Canvas(Modifier.fillMaxSize()) { hills(size.height * 0.9f) }

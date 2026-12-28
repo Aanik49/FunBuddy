@@ -5,7 +5,6 @@ import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia
-import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.tween
@@ -25,17 +24,14 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -79,6 +75,7 @@ import com.funbuddy.app.ui.Mascot
 import com.funbuddy.app.ui.NameDialog
 import com.funbuddy.app.ui.Pose
 import com.funbuddy.app.ui.StickerImage
+import com.funbuddy.app.ui.WorkHills
 import com.funbuddy.app.ui.bouncyClick
 import com.funbuddy.app.ui.buzzing
 import com.funbuddy.app.ui.packName
@@ -137,17 +134,14 @@ private fun StartPage(model: MakerModel, onBack: () -> Unit) {
     val picker = rememberLauncherForActivityResult(PickVisualMedia()) { uri -> uri?.let(model::pick) }
     var deleting by rememberSaveable { mutableStateOf<String?>(null) }
     MakerFrame(
-        R.string.sticker_maker, onBack, headerRoom = 58.dp,
+        R.string.sticker_maker, onBack, headerRoom = 58.dp, edgeToEdge = true,
         headerArt = { Mascot(Modifier.align(Alignment.TopEnd).padding(end = 26.dp).offset(y = 40.dp).width(116.dp), Pose.Scissors) },
     ) {
-        Column(
-            Modifier.widthIn(max = 560.dp).verticalScroll(rememberScrollState()).padding(horizontal = Margin, vertical = 4.dp),
-            verticalArrangement = Arrangement.spacedBy(14.dp),
-        ) {
-            StartCard(R.string.pick_photo, R.string.pick_photo_body, R.drawable.ic_camera, FunColors.Purple, 0) {
+        HillPage(14.dp, { WorkHills(FunColors.Purple, Pose.Cut) }) {
+            StartCard(R.string.pick_photo, R.string.pick_photo_body, FunColors.Purple, Pose.Camera, 0, high = 182.dp) {
                 picker.launch(PickVisualMediaRequest(PickVisualMedia.ImageOnly))
             }
-            StartCard(R.string.text_only, R.string.text_only_body, R.drawable.ic_text, FunColors.Pink, 1, model::textOnly)
+            StartCard(R.string.text_only, R.string.text_only_body, FunColors.Pink, Pose.Letter, 1, high = 182.dp, onClick = model::textOnly)
             if (model.works.drafts.isNotEmpty()) {
                 Text(stringResource(R.string.keep_going), Modifier.padding(top = 6.dp), style = MaterialTheme.typography.titleLarge)
                 Row(Modifier.horizontalScroll(rememberScrollState()), Arrangement.spacedBy(10.dp)) {
@@ -164,19 +158,6 @@ private fun StartPage(model: MakerModel, onBack: () -> Unit) {
             model.deleteDraft(draft)
         }
     }
-}
-
-@Composable
-private fun StartCard(@StringRes title: Int, @StringRes body: Int, @DrawableRes icon: Int, color: Color, order: Int, onClick: () -> Unit) = Row(
-    Modifier.popIn(order).bouncyClick(onClick).fillMaxWidth().background(color, RoundedCornerShape(24.dp))
-        .heightIn(min = 124.dp).padding(horizontal = 24.dp, vertical = 16.dp),
-    verticalAlignment = Alignment.CenterVertically,
-) {
-    Column(Modifier.weight(1f)) {
-        Text(stringResource(title), style = MaterialTheme.typography.headlineSmall, color = Color.White)
-        Text(stringResource(body), style = MaterialTheme.typography.bodyLarge, color = Color.White)
-    }
-    Icon(painterResource(icon), null, Modifier.size(64.dp), tint = Color.White)
 }
 
 @Composable

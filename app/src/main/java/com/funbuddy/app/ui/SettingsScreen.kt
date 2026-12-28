@@ -13,15 +13,13 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -48,8 +46,8 @@ import androidx.compose.ui.unit.dp
 import com.funbuddy.app.R
 import com.funbuddy.app.data.StorageModel
 import com.funbuddy.app.data.Store
+import com.funbuddy.app.ui.maker.HillPage
 import com.funbuddy.app.ui.maker.MakerFrame
-import com.funbuddy.app.ui.maker.Margin
 
 @Composable
 fun SettingsScreen(
@@ -62,13 +60,10 @@ fun SettingsScreen(
     LaunchedEffect(Unit) { storage.measure() }
 
     MakerFrame(
-        R.string.settings, onBack, headerRoom = 20.dp,
+        R.string.settings, onBack, headerRoom = 20.dp, edgeToEdge = true,
         headerArt = { Mascot(Modifier.align(Alignment.TopEnd).padding(end = 14.dp).offset(y = 10.dp).width(100.dp)) },
     ) {
-        Column(
-            Modifier.widthIn(max = 560.dp).verticalScroll(rememberScrollState()).padding(horizontal = Margin, vertical = 8.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp),
-        ) {
+        HillPage(16.dp, { BuddyHills() }) {
             WhiteCard(Modifier.popIn(0)) {
                 SettingRow(R.drawable.ic_keys, FunColors.Green, R.string.sticker_keyboard, onClick = onKeyboard)
                 if (canBuzz) {
@@ -111,7 +106,7 @@ internal fun Line() = HorizontalDivider(Modifier.padding(horizontal = 16.dp), co
 
 /** A row that opens something. */
 @Composable
-private fun SettingRow(@DrawableRes icon: Int, color: Color, @StringRes label: Int, detail: String? = null, onClick: () -> Unit) =
+internal fun SettingRow(@DrawableRes icon: Int, color: Color, @StringRes label: Int, detail: String? = null, onClick: () -> Unit) =
     SettingRow(icon, color, label, Modifier.clickable(role = Role.Button, onClick = buzzing(onClick)), detail) {
         Text("›", style = MaterialTheme.typography.titleLarge)
     }

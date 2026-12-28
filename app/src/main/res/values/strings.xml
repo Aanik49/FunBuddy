@@ -68,6 +68,7 @@
     <string name="cancel">Cancel</string>
     <string name="stat_stickers">Stickers</string>
     <string name="badges">Badges</string>
+    <string name="latest">Latest</string>
     <string name="badge_heart">Big Heart</string>
     <string name="badge_heart_how">Mark 5 favorites.</string>
     <string name="badge_sticker">Sticker Star</string>
@@ -155,7 +156,7 @@
     <string name="step_try">Try It</string>
     <string name="step_try_how">Send your first sticker</string>
     <string name="step_done">Done!</string>
-    <string name="step_number">Step %d</string>
+    <string name="step_title">%1$d. %2$s</string>
     <string name="keyboard_private">Fun Buddy never reads what you type. Android warns about every new keyboard.</string>
     <string name="all_set">All Set!</string>
     <string name="keyboard_ready">Your keyboard is ready!</string>

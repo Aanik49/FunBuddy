@@ -6,36 +6,56 @@ import android.os.VibrationAttributes
 import android.os.VibrationEffect
 import android.os.Vibrator
 import android.view.View
-import androidx.compose.ui.geometry.Size
+import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsTopHeight
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeJoin
+import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.semantics.Role
@@ -43,15 +63,14 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.spring
-import androidx.compose.foundation.clickable
 import com.funbuddy.app.funBuddy
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.hypot
 import kotlin.math.sin
+import kotlinx.coroutines.delay
 
 /** Sun gradient with slowly turning rays. Used behind the splash and the home header. */
 @Composable
@@ -156,6 +175,42 @@ fun Modifier.bouncyClick(onClick: () -> Unit) = composed {
     }.clickable(source, indication = null, role = Role.Button, onClick = buzzing(onClick))
 }
 
+/**
+ * Shiny card in [color]: dark on the left, where the white text is, with soft circles and stars on the right. [shade] is
+ * how dark; [light] is how much lighter it gets, 0 for white text that runs all the way.
+ */
+fun Modifier.glossy(color: Color, shade: Float = 0.15f, light: Float = 0.25f) = clip(RoundedCornerShape(24.dp)).drawBehind {
+    val deep = lerp(color, Color.Black, shade)
+    drawRect(Brush.horizontalGradient(0f to deep, 0.4f to deep, 1f to lerp(color, Color.White, light)))
+    val mist = Color.White.copy(alpha = 0.14f)
+    drawCircle(mist, 76.dp.toPx(), Offset(size.width - 34.dp.toPx(), 8.dp.toPx()))
+    drawCircle(mist, 92.dp.toPx(), Offset(size.width - 84.dp.toPx(), size.height + 20.dp.toPx()))
+    for ((x, y, r) in CardStars) sparkle(Offset(size.width - x.dp.toPx(), size.height * y), r.dp.toPx(), Color.White, 0.7f)
+}
+
+/** Distance from the right edge, height in parts of the card, size. */
+private val CardStars = listOf(Triple(20, 0.16f, 7), Triple(150, 0.14f, 6), Triple(196, 0.88f, 5))
+
+/** Now and then a band of light slides over it. [phase] (0..1) sets when. */
+fun Modifier.shine(phase: Float) = composed {
+    val time by rememberInfiniteTransition(label = "shine").animateFloat(
+        0f, 1f, infiniteRepeatable(tween(5200, easing = LinearEasing)), label = "light",
+    )
+    drawWithContent {
+        drawContent()
+        val pass = ((time + 1f - phase) % 1f) * 5f // the light is on its way for a fifth of the time
+        if (pass < 1f) {
+            val wide = 70.dp.toPx()
+            val x = -wide * 2 + (size.width + wide * 3) * pass
+            drawRect(
+                Brush.linearGradient(
+                    listOf(Color.Transparent, Color.White.copy(alpha = 0.3f), Color.Transparent), Offset(x, 0f), Offset(x + wide, wide * 0.4f),
+                ),
+            )
+        }
+    }
+}
+
 /** White letters with a thick dark edge: page titles and meme captions. */
 @Composable
 fun OutlinedText(text: String, style: TextStyle, modifier: Modifier = Modifier, edge: Color = Color.Black, width: Dp = 4.dp) =
@@ -166,6 +221,117 @@ fun OutlinedText(text: String, style: TextStyle, modifier: Modifier = Modifier, 
         Text(text, Modifier.clearAndSetSemantics { }, style = centered.copy(color = edge, drawStyle = stroke))
         Text(text, style = centered.copy(color = Color.White))
     }
+
+/** Two hills from [top], at its highest, to the bottom edge: [back] and [front] go from left to right. */
+fun DrawScope.hills(
+    top: Float, back: List<Color> = listOf(FunColors.Sun, FunColors.SunLight), front: List<Color> = listOf(FunColors.SunDeep, FunColors.Sun),
+) {
+    val deep = size.height - top
+    fun hill(color: Brush, from: Float, bend: Float, to: Float) = drawPath(
+        Path().apply {
+            moveTo(0f, top + deep * from)
+            quadraticTo(size.width * 0.45f, top + deep * bend, size.width, top + deep * to)
+            lineTo(size.width, size.height)
+            lineTo(0f, size.height)
+            close()
+        },
+        color,
+    )
+    hill(Brush.horizontalGradient(back), 0f, 0.6f, 0f)
+    hill(Brush.horizontalGradient(front), 0.3f, 0.5f, 1f)
+}
+
+/**
+ * Ground for the end of a short page. A small Buddy pops up behind it, now here, now there, under twinkling stars.
+ * The whole scene grows with [buddy], his width.
+ */
+@Composable
+fun BuddyHills(buddy: Dp = 146.dp) {
+    val up = remember { Animatable(0f) }
+    var place by remember { mutableFloatStateOf(0.5f) }
+    LaunchedEffect(Unit) {
+        while (true) {
+            up.animateTo(1f, spring(dampingRatio = 0.5f, stiffness = 180f))
+            delay(4500)
+            up.animateTo(0f, tween(350))
+            delay(350)
+            place = when (place) { 0.5f -> 0.88f; 0.88f -> 0.12f; else -> 0.5f }
+        }
+    }
+    val bar = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
+    val sky = buddy * 0.85f
+    val ground = buddy * 0.63f + bar
+    // Only decoration, so screen readers skip it.
+    BoxWithConstraints(Modifier.fillMaxWidth().height(sky + ground).clipToBounds().clearAndSetSemantics { }) {
+        Twinkles(Modifier.matchParentSize(), FunColors.Sun)
+        val left = (maxWidth - buddy) * place
+        val middle = (left + buddy / 2) / maxWidth
+        val surface = sky + ground * dip(middle)
+        Mascot(
+            Modifier.width(buddy).offset { IntOffset(left.roundToPx(), (surface - buddy * 0.77f).roundToPx()) }
+                .graphicsLayer { translationY = (1f - up.value) * buddy.toPx() },
+        )
+        Canvas(Modifier.matchParentSize()) { hills(size.height - ground.toPx()) }
+    }
+}
+
+/** How deep the back one of the [hills] lies at [x], both in parts of the whole. */
+private fun dip(x: Float) = 1.2f * x * (1 - x)
+
+/** Ground in the [color] of a maker, for the end of its start page. A full Buddy stands on it and does the work of that maker. */
+@Composable
+fun WorkHills(color: Color, pose: Pose) {
+    fun tint(white: Float) = lerp(color, Color.White, white)
+    val bar = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
+    val sky = 84.dp
+    val ground = 72.dp + bar
+    val buddy = 88.dp
+    val tall = buddy * (pose.height / 256f)
+    // Only decoration, so screen readers skip it.
+    BoxWithConstraints(Modifier.fillMaxWidth().height(sky + ground).clearAndSetSemantics { }) {
+        Twinkles(Modifier.matchParentSize(), tint(0.35f))
+        val middle = 0.76f
+        val feet = sky + ground * dip(middle) + 12.dp
+        Canvas(Modifier.matchParentSize()) {
+            hills(sky.toPx(), listOf(tint(0.6f), tint(0.45f)), listOf(tint(0.1f), tint(0.3f)))
+            drawOval(FunColors.Navy.copy(alpha = 0.16f), Offset(size.width * middle - 34.dp.toPx(), (feet - 9.dp).toPx()), Size(68.dp.toPx(), 12.dp.toPx()))
+        }
+        val runs = pose.legs == Legs.Run
+        Mascot(
+            Modifier.offset(maxWidth * middle - buddy / 2, feet - tall).width(buddy)
+                .floating(0f, rise = if (runs) 5.dp else 0.dp, tilt = if (runs) 5f else 2f),
+            pose,
+        )
+    }
+}
+
+/** Stars that come and go. */
+@Composable
+private fun Twinkles(modifier: Modifier, color: Color) {
+    val time by rememberInfiniteTransition(label = "stars").animateFloat(
+        0f, 1f, infiniteRepeatable(tween(3600, easing = LinearEasing)), label = "twinkle",
+    )
+    Canvas(modifier) {
+        TwinklePlaces.forEachIndexed { i, (x, y) ->
+            val glow = 0.5f + 0.5f * sin((time + i * 0.23f) * 2 * PI).toFloat()
+            sparkle(Offset(size.width * x, size.height * y), (5 + i % 3 * 2).dp.toPx() * (0.6f + 0.4f * glow), color, 0.35f + 0.65f * glow)
+        }
+    }
+}
+
+/** Places of the stars, in parts of the width and height. */
+private val TwinklePlaces = listOf(0.07f to 0.24f, 0.22f to 0.42f, 0.33f to 0.12f, 0.67f to 0.16f, 0.8f to 0.4f, 0.94f to 0.2f)
+
+internal fun DrawScope.sparkle(at: Offset, r: Float, color: Color, alpha: Float) = drawPath(
+    Path().apply {
+        moveTo(at.x, at.y - r * 1.4f)
+        quadraticTo(at.x, at.y, at.x + r, at.y)
+        quadraticTo(at.x, at.y, at.x, at.y + r * 1.4f)
+        quadraticTo(at.x, at.y, at.x - r, at.y)
+        quadraticTo(at.x, at.y, at.x, at.y - r * 1.4f)
+    },
+    color, alpha,
+)
 
 /** Small paper pieces that fall and spin without end. */
 @Composable

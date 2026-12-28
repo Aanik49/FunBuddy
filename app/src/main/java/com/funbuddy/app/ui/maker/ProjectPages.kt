@@ -21,7 +21,6 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.aspectRatio
@@ -31,11 +30,9 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -55,7 +52,6 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.disabled
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.funbuddy.app.R
 import com.funbuddy.app.data.Creation
@@ -66,6 +62,8 @@ import com.funbuddy.app.ui.Confetti
 import com.funbuddy.app.ui.DeleteDialog
 import com.funbuddy.app.ui.FunColors
 import com.funbuddy.app.ui.Mascot
+import com.funbuddy.app.ui.Pose
+import com.funbuddy.app.ui.WorkHills
 import com.funbuddy.app.ui.bleed
 import com.funbuddy.app.ui.bouncyClick
 import com.funbuddy.app.ui.floating
@@ -95,7 +93,7 @@ internal fun MakerSteps(model: ProjectModel<*, *>, accent: Color, onClose: () ->
         }
     }
 
-/** Pick up to [most] photos, start with one of [starters], or go on with a draft. */
+/** Pick up to [most] photos, start with one of [starters], or go on with a draft. Buddy is on the [card] and, as [worker], on the hills. */
 @Composable
 internal fun <P : Project<P>, C : Creation> StartPage(
     model: ProjectModel<P, C>,
@@ -105,6 +103,8 @@ internal fun <P : Project<P>, C : Creation> StartPage(
     @StringRes unfinished: Int,
     @StringRes deleteAsk: Int,
     most: Int,
+    card: Pose,
+    worker: Pose,
     onBack: () -> Unit,
     onPick: (List<Uri>) -> Unit,
     starters: @Composable RowScope.() -> Unit,
@@ -112,23 +112,13 @@ internal fun <P : Project<P>, C : Creation> StartPage(
     val picker = rememberLauncherForActivityResult(PickMultipleVisualMedia(most)) { if (it.isNotEmpty()) onPick(it) }
     var deleting by rememberSaveable { mutableStateOf<String?>(null) }
     val drafts = model.shelf.drafts
+    val accent = LocalAccent.current
     MakerFrame(
-        title, onBack, headerRoom = 34.dp,
+        title, onBack, headerRoom = 34.dp, edgeToEdge = true,
         headerArt = { Mascot(Modifier.align(Alignment.TopEnd).padding(end = 8.dp).offset(y = 22.dp).width(108.dp)) },
     ) {
-        Column(
-            Modifier.widthIn(max = 560.dp).verticalScroll(rememberScrollState()).padding(horizontal = Margin, vertical = 4.dp),
-            verticalArrangement = Arrangement.spacedBy(14.dp),
-        ) {
-            Column(
-                Modifier.popIn(0).bouncyClick { picker.launch(PhotosOnly) }.fillMaxWidth()
-                    .background(LocalAccent.current, RoundedCornerShape(24.dp)).padding(vertical = 18.dp, horizontal = 12.dp),
-                horizontalAlignment = Alignment.CenterHorizontally,
-            ) {
-                Icon(painterResource(R.drawable.ic_image), null, Modifier.size(52.dp), tint = Color.White)
-                Text(stringResource(R.string.pick_photos), style = MaterialTheme.typography.headlineSmall, color = Color.White)
-                Text(stringResource(pickHow), style = MaterialTheme.typography.titleMedium, color = Color.White, textAlign = TextAlign.Center)
-            }
+        HillPage(14.dp, { WorkHills(accent, worker) }) {
+            StartCard(R.string.pick_photos, pickHow, accent, card, 0) { picker.launch(PhotosOnly) }
             Text(stringResource(startersTitle), style = MaterialTheme.typography.titleLarge)
             // Scrolls sideways, so unfinished work stays in sight below.
             Row(

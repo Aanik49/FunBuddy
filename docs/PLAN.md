@@ -5,10 +5,10 @@
 | Phase | Scope | State |
 |---|---|---|
 | 1 | Project, brand, theme, mascot | Done |
-| 2 | Splash, onboarding, home, navigation | Done. Onboarding pages 2 and 3 follow `art/mockups/onboarding_2_3.png`, approved 2026-12-28 |
-| 3 | My Stickers, Memes, GIFs, Profile (UI) | Done. Follows `art/mockups/stickers_memes.png` and `gifs_profile.png`, approved 2026-12-28 |
-| 4 | Sticker Maker and packs, Bangla and English | Done. Follows `art/mockups/maker_start_cutout.png` and `maker_decorate_save.png`, approved 2026-12-28 |
-| 5 | Sticker keyboard and setup wizard | Done. Follows `art/mockups/keyboard_setup.png` and `keyboard_chat.png`, approved 2026-12-28 |
+| 2 | Splash, onboarding, home, navigation | Done. Onboarding pages 2 and 3 follow `art/mockups/onboarding_2_3.png`, approved 2026-12-28. The Home body was redesigned later from `home_body_3_ideas.png`: cards of A, My Creations on the string of B |
+| 3 | My Stickers, Memes, GIFs, Profile (UI) | Done. Follows `art/mockups/stickers_memes.png` and `gifs_profile.png`, approved 2026-12-28. Profile was redesigned later from `profile_full.png`: Buddies hold the counts, newest creations, medals with progress |
+| 4 | Sticker Maker and packs, Bangla and English | Done. Follows `art/mockups/maker_start_cutout.png` and `maker_decorate_save.png`, approved 2026-12-28. The start pages of all three makers were redesigned later: cards of `maker_start_a.png`, hills of `maker_start_b.png` |
+| 5 | Sticker keyboard and setup wizard | Done. Follows `art/mockups/keyboard_setup.png` and `keyboard_chat.png`, approved 2026-12-28. The setup page was redesigned later: design B, the path, of `keyboard_setup_3_ideas.png` |
 | 6 | Meme Creator, Bangla and English | Done. Follows `art/mockups/meme_start_edit.png` and `meme_layout_ready.png`, approved 2026-12-28 |
 | 7 | GIF Maker and export, Bangla and English | Done, without video and trim as decided. Follows `art/mockups/gif_start_trim.png` (start only), `gif_photos_text.png` and `gif_speed_ready.png`, approved 2026-12-28 |
 | 8 | Settings, storage, polish | Done, without a privacy page: a link to the privacy policy comes later. Follows `art/mockups/settings_storage.png` and `cleanup_privacy.png` (Clean Up only), approved 2026-12-28 |
@@ -32,7 +32,10 @@ Still to come from the owner: the privacy policy link. It gets its own row in `u
 
 - `MainActivity.kt`: which screen shows, and whether onboarding was seen.
 - `ui/Mascot.kt`: Buddy, traced from the approved pictures and drawn in code so the arms wave and the
-  eyes blink at any size. Poses: `Bust`, `Jump`, `Pencil`, `Scissors`.
+  eyes blink at any size. `Pose` lists the poses and what legs and arms do in each;
+  the `...Sign` ones hold a round sign that Profile writes a count on.
+- `ui/Decor.kt`: sun rays, sticker stars, floating and press effects, with `BuddyHills` and `WorkHills` for the end of a page. `HillPage` in
+  `ui/maker/MakerParts.kt` puts them at the bottom of the screen. `ui/maker/StartCard.kt`: the big cards of the makers.
 - `data/Library.kt`: starter stickers, memes and GIFs, filters, badges. `data/Store.kt`: saved name,
   favorites, recent stickers, the buzz switch and the onboarding flag; the only place that touches preferences.
 - `data/Works.kt`: the only owner of the user's stickers, packs and unfinished stickers. `data/Creations.kt`: the
@@ -47,11 +50,10 @@ Still to come from the owner: the privacy policy link. It gets its own row in `u
   color of the open tool. `ui/FileImage.kt` shows stickers from app storage.
 - `FunBuddyApp.kt`: holds the one `Store`, `Works` and the shelves for memes and GIFs that the app and the keyboard share.
 - `keyboard/StickerKeyboard.kt`: the keyboard service. `ui/keyboard/KeyboardPanel.kt` is what it shows,
-  `ui/keyboard/KeyboardSetupScreen.kt` the setup wizard. `data/Sharing.kt`: sticker files for other apps.
+  `ui/keyboard/KeyboardSetupScreen.kt` the setup wizard, `StepPath.kt` its winding path. `data/Sharing.kt`: sticker files for other apps.
 - `ui/LibraryPage.kt`: the frame My Stickers, Memes and GIFs share, with header, filters, hearts, viewer.
 - `ui/BottomBar.kt`: the notch bar. One animated number drives notch, ball and icons.
-- `ui/Decor.kt`: sun rays, sticker stars, floating and press effects.
-- `ui/SplashScreen.kt`, `ui/OnboardingScreen.kt`, `ui/HomeScreen.kt`: the pages.
+- `ui/SplashScreen.kt`, `ui/OnboardingScreen.kt`, `ui/HomeScreen.kt`: the pages. `ui/PhotoLine.kt` is the string of photos on Home; `ui/Latest.kt` finds the newest creations for Home and Profile.
 - `ui/OnboardingArt.kt`: the three onboarding pictures, including the turning film strip.
 
 ## Sticker Maker

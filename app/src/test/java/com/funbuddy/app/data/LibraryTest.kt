@@ -5,6 +5,7 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.io.File
 
 class LibraryTest {
     @Test
@@ -29,6 +30,24 @@ class LibraryTest {
         assertTrue(Badge.BigHeart.earned(Made(), 5))
         assertTrue(Badge.Gif.earned(Made(gifs = 1), 0))
         assertFalse(Badge.Meme.earned(Made(gifs = 1), 0))
+    }
+
+    @Test
+    fun bigHeartFillsStepByStep() {
+        assertEquals(0.6f, Badge.BigHeart.progress(Made(), 3), 0.001f)
+        assertEquals(1f, Badge.BigHeart.progress(Made(), 9), 0.001f)
+        assertEquals(0f, Badge.Sticker.progress(Made(), 9), 0.001f)
+    }
+
+    @Test
+    fun latestMixesAllKindsNewestFirst() {
+        fun file(age: Long) = File.createTempFile("made", null).apply {
+            deleteOnExit()
+            setLastModified(1_700_000_000_000 - age * 60_000)
+        }
+        val stickers = listOf(MySticker("s1", "buddy", file(1), null), MySticker("s4", "buddy", file(4), null))
+        val creations = listOf(MyMeme("m3", file(3), null, 1f), MyGif("g2", file(2), null, 1f))
+        assertEquals(listOf("s1", "g2", "m3"), latest(stickers, creations, 3).map { it.id })
     }
 
     @Test

@@ -8,7 +8,6 @@ import android.view.inputmethod.InputMethodManager
 import androidx.activity.compose.BackHandler
 import androidx.annotation.StringRes
 import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -22,16 +21,26 @@ import androidx.compose.foundation.content.consume
 import androidx.compose.foundation.content.contentReceiver
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.ime
+import androidx.compose.foundation.layout.isImeVisible
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -66,20 +75,28 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.funbuddy.app.R
 import com.funbuddy.app.data.readPhoto
+import com.funbuddy.app.ui.BuddyHills
 import com.funbuddy.app.ui.Confetti
 import com.funbuddy.app.ui.FunColors
 import com.funbuddy.app.ui.Mascot
 import com.funbuddy.app.ui.OutlinedText
 import com.funbuddy.app.ui.Pose
 import com.funbuddy.app.ui.bouncyClick
+import com.funbuddy.app.ui.maker.HillPage
 import com.funbuddy.app.ui.maker.MakerFrame
 import com.funbuddy.app.ui.popIn
+import java.io.IOException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
-import java.io.IOException
 
-private enum class Setup { TurnOn, Choose, Ready }
+/** How long Buddy walks from one step to the next. */
+internal const val WALK_MS = 1500
+
+/** Smaller than on the settings page, so hills and steps fit on one screen. */
+private val HillBuddy = 84.dp
+
+internal enum class Setup { TurnOn, Choose, Ready }
 
 /** What Android says about our keyboard right now. */
 private fun Context.setup(): Setup {
@@ -104,7 +121,10 @@ fun KeyboardSetupScreen(onClose: () -> Unit) {
     LaunchedEffect(focused) {
         while (focused) {
             setup = context.setup()
-            if (setup == Setup.Ready) ready = true
+            if (setup == Setup.Ready && !ready) {
+                delay(WALK_MS + 400L) // lets Buddy walk to the last step first
+                ready = true
+            }
             delay(400)
         }
     }
@@ -118,7 +138,7 @@ fun KeyboardSetupScreen(onClose: () -> Unit) {
 private fun Steps(setup: Setup, onClose: () -> Unit) {
     val context = LocalContext.current
     MakerFrame(
-        null, onClose, headerRoom = 104.dp,
+        null, onClose, headerRoom = 104.dp, edgeToEdge = true,
         headerArt = {
             Mascot(Modifier.align(Alignment.TopEnd).padding(end = 18.dp).offset(y = 44.dp).width(146.dp))
             OutlinedText(
@@ -127,18 +147,12 @@ private fun Steps(setup: Setup, onClose: () -> Unit) {
             )
         },
     ) {
-        Column(
-            Modifier.widthIn(max = 560.dp).verticalScroll(rememberScrollState()).padding(horizontal = 18.dp, vertical = 6.dp),
-            verticalArrangement = Arrangement.spacedBy(14.dp),
-        ) {
-            StepCard(1, R.string.step_on, R.string.step_on_how, R.string.step_on_button, setup.ordinal) {
-                context.startActivity(Intent(Settings.ACTION_INPUT_METHOD_SETTINGS))
+        HillPage(12.dp, { BuddyHills(HillBuddy) }) {
+            StepPath(setup) { step ->
+                if (step == Setup.TurnOn) context.startActivity(Intent(Settings.ACTION_INPUT_METHOD_SETTINGS))
+                else context.getSystemService(InputMethodManager::class.java).showInputMethodPicker()
             }
-            StepCard(2, R.string.step_choose, R.string.step_choose_how, R.string.step_choose_button, setup.ordinal) {
-                context.getSystemService(InputMethodManager::class.java).showInputMethodPicker()
-            }
-            StepCard(3, R.string.step_try, R.string.step_try_how, null, setup.ordinal) {}
-            Row(Modifier.padding(4.dp), Arrangement.spacedBy(10.dp), Alignment.CenterVertically) {
+            Row(Modifier, Arrangement.spacedBy(10.dp), Alignment.CenterVertically) {
                 Icon(painterResource(R.drawable.ic_shield), null, Modifier.size(26.dp), tint = FunColors.Navy)
                 Text(stringResource(R.string.keyboard_private), style = MaterialTheme.typography.bodyMedium)
             }
@@ -146,66 +160,47 @@ private fun Steps(setup: Setup, onClose: () -> Unit) {
     }
 }
 
-/** [finished] is how many steps are done, so step [number] is next when it is one more than that. */
-@Composable
-private fun StepCard(
-    number: Int, @StringRes title: Int, @StringRes how: Int, @StringRes button: Int?, finished: Int, onClick: () -> Unit,
-) {
-    val done = number <= finished
-    val next = number == finished + 1
-    val shape = RoundedCornerShape(24.dp)
-    val step = stringResource(R.string.step_number, number)
-    Row(
-        Modifier.popIn(number).animateContentSize().fillMaxWidth().alpha(if (done || next) 1f else 0.5f).background(Color.White, shape)
-            .border(3.dp, if (next) FunColors.Green else Color.Transparent, shape).padding(18.dp),
-        Arrangement.spacedBy(16.dp),
-    ) {
-        Box(
-            Modifier.size(46.dp).background(DeepGreen, CircleShape).semantics { contentDescription = step },
-            contentAlignment = Alignment.Center,
-        ) {
-            if (done) Icon(painterResource(R.drawable.ic_check), null, Modifier.size(28.dp), tint = Color.White)
-            else Text("$number", style = MaterialTheme.typography.titleLarge, color = Color.White)
-        }
-        Column(Modifier.weight(1f)) {
-            Text(stringResource(title), style = MaterialTheme.typography.titleLarge)
-            Text(
-                stringResource(if (done) R.string.step_done else how),
-                style = MaterialTheme.typography.bodyLarge, color = if (done) DeepGreen else FunColors.Navy,
-            )
-            if (next && button != null) GreenButton(button, Modifier.padding(top = 12.dp), onClick)
-        }
-    }
-}
-
 // Darker than the tile green, so white and cream text beside it stays readable.
-private val DeepGreen = Color(0xFF0B8F3A)
+internal val DeepGreen = Color(0xFF0B8F3A)
 
 @Composable
-private fun GreenButton(@StringRes label: Int, modifier: Modifier = Modifier, onClick: () -> Unit) = Text(
+internal fun GreenButton(@StringRes label: Int, modifier: Modifier = Modifier, onClick: () -> Unit) = Text(
     stringResource(label),
     modifier.bouncyClick(onClick).background(DeepGreen, CircleShape).padding(horizontal = 26.dp, vertical = 13.dp),
     style = MaterialTheme.typography.labelLarge, color = Color.White, textAlign = TextAlign.Center,
 )
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun AllSet(onClose: () -> Unit) = MakerFrame(R.string.all_set, onClose) {
-    Column(
-        Modifier.widthIn(max = 560.dp).imePadding().verticalScroll(rememberScrollState(), reverseScrolling = true)
-            .padding(horizontal = 18.dp, vertical = 8.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(16.dp),
-    ) {
-        Box(contentAlignment = Alignment.Center) {
-            Confetti(Modifier.matchParentSize())
-            Mascot(Modifier.padding(horizontal = 60.dp).width(190.dp), Pose.Jump, glow = false)
+private fun AllSet(onClose: () -> Unit) = MakerFrame(R.string.all_set, onClose, edgeToEdge = true) {
+    BoxWithConstraints(Modifier.windowInsetsPadding(WindowInsets.ime)) {
+        val tall = maxHeight > maxWidth
+        Column(
+            // Reversed, so the text field stays in view when a keyboard opens.
+            Modifier.verticalScroll(rememberScrollState(), reverseScrolling = true)
+                .heightIn(min = maxHeight),
+            Arrangement.SpaceBetween, Alignment.CenterHorizontally,
+        ) {
+            Column(
+                Modifier.windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
+                    .widthIn(max = 560.dp).padding(horizontal = 18.dp, vertical = 8.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(16.dp),
+            ) {
+                Box(contentAlignment = Alignment.Center) {
+                    Confetti(Modifier.matchParentSize())
+                    Mascot(Modifier.padding(horizontal = 60.dp).width(190.dp), Pose.Jump, glow = false)
+                }
+                Text(
+                    stringResource(R.string.keyboard_ready), Modifier.widthIn(max = 300.dp),
+                    style = MaterialTheme.typography.headlineLarge.copy(lineBreak = LineBreak.Heading), textAlign = TextAlign.Center,
+                )
+                TryField()
+                GreenButton(R.string.done, Modifier.fillMaxWidth(), onClose)
+            }
+            // A low page or an open keyboard leaves no room for more than the text field.
+            if (tall && !WindowInsets.isImeVisible) BuddyHills(HillBuddy) else Spacer(Modifier.navigationBarsPadding())
         }
-        Text(
-            stringResource(R.string.keyboard_ready), Modifier.widthIn(max = 300.dp),
-            style = MaterialTheme.typography.headlineLarge.copy(lineBreak = LineBreak.Heading), textAlign = TextAlign.Center,
-        )
-        TryField()
-        GreenButton(R.string.done, Modifier.fillMaxWidth(), onClose)
     }
 }
 

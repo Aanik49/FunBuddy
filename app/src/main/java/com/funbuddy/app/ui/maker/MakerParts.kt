@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.WindowInsets
@@ -75,7 +76,7 @@ private val ToolGrey = Color(0xFFF5F3F0)
 
 /**
  * Frame of every full screen page: yellow bar with back and an optional "Next", then the round cream page.
- * A null [title] leaves its place to [headerArt].
+ * A null [title] leaves its place to [headerArt]. With [edgeToEdge] the page itself keeps clear of the system bars.
  */
 @Composable
 internal fun MakerFrame(
@@ -84,6 +85,7 @@ internal fun MakerFrame(
     onNext: (() -> Unit)? = null,
     nextOn: Boolean = true,
     headerRoom: Dp = 0.dp,
+    edgeToEdge: Boolean = false,
     headerArt: @Composable BoxScope.() -> Unit = {},
     content: @Composable () -> Unit,
 ) = Column(Modifier.fillMaxSize().background(FunColors.Cream)) {
@@ -122,10 +124,27 @@ internal fun MakerFrame(
         )
     }
     Box(
-        Modifier.weight(1f).fillMaxWidth().navigationBarsPadding()
-            .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal)),
+        Modifier.weight(1f).fillMaxWidth().then(
+            if (edgeToEdge) Modifier
+            else Modifier.navigationBarsPadding().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal)),
+        ),
         contentAlignment = Alignment.TopCenter,
     ) { content() }
+}
+
+/** The page of an edge to edge [MakerFrame] that ends in [hills]: at the bottom of the screen, or below the content when that needs the room. */
+@Composable
+internal fun HillPage(gap: Dp, hills: @Composable () -> Unit, content: @Composable ColumnScope.() -> Unit) = BoxWithConstraints {
+    Column(
+        Modifier.verticalScroll(rememberScrollState()).heightIn(min = maxHeight), Arrangement.SpaceBetween, Alignment.CenterHorizontally,
+    ) {
+        Column(
+            Modifier.windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
+                .widthIn(max = 560.dp).padding(horizontal = Margin, vertical = 6.dp),
+            verticalArrangement = Arrangement.spacedBy(gap), content = content,
+        )
+        hills()
+    }
 }
 
 /** Square canvas with its controls: below it on a tall screen, where they need [room], beside it on a wide one. */
