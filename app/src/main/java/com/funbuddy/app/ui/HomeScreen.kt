@@ -47,6 +47,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.funbuddy.app.R
+import com.funbuddy.app.Sound
 import com.funbuddy.app.data.Creation
 import com.funbuddy.app.data.MySticker
 
@@ -164,7 +165,7 @@ private fun KeyboardCard(onTool: (Tool) -> Unit) {
 private fun Header(onSettings: () -> Unit) = Box(Modifier.fillMaxWidth().clipToBounds()) {
     SunRays(Modifier.matchParentSize())
     Box(Modifier.fillMaxWidth().statusBarsPadding().height(224.dp)) {
-        Mascot(Modifier.align(Alignment.TopEnd).offset(x = (-14).dp, y = 34.dp).width(178.dp))
+        Mascot(Modifier.align(Alignment.TopEnd).offset(x = (-14).dp, y = 34.dp).width(178.dp).bouncyClick(sounding(Sound.Buddy)))
         Canvas(Modifier.matchParentSize()) {
             val hill = Path().apply {
                 moveTo(size.width * 0.5f, size.height)

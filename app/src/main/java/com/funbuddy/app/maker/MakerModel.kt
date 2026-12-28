@@ -7,6 +7,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import com.funbuddy.app.R
+import com.funbuddy.app.Sound
 import com.funbuddy.app.data.Draft
 import com.funbuddy.app.data.Pack
 import com.funbuddy.app.data.newId
@@ -86,6 +87,7 @@ class MakerModel(app: Application) : MakerBase(app), Board {
                 cutImage = image
                 if (design.layers.none { it.kind == Kind.Photo }) designs.push(design.plus(Kind.Photo))
                 step = Step.Decorate
+                play(Sound.Cut)
                 flush()
             }
             Step.Decorate -> {
@@ -125,6 +127,7 @@ class MakerModel(app: Application) : MakerBase(app), Board {
         val layer = next.layers.last()
         change(next.replace(inside(layer)))
         selected = layer.id
+        play(Sound.Drop)
     }
 
     override fun rewrite(layer: Layer, words: String) = change(design.replace(inside(layer.copy(value = words))))

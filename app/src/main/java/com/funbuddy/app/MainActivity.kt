@@ -26,11 +26,15 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import com.funbuddy.app.data.Badge
+import com.funbuddy.app.data.Made
 import com.funbuddy.app.data.StorageModel
 import com.funbuddy.app.data.Store
 import com.funbuddy.app.maker.GifModel
@@ -126,6 +130,23 @@ class MainActivity : ComponentActivity() {
     }
 }
 
+/** Plays a sound when something is saved or a badge is won, whatever page did it. */
+@Composable
+private fun WinSounds(store: Store, maker: MakerModel, memes: MemeModel, gifs: GifModel) {
+    val sounds = LocalContext.current.funBuddy.sounds
+    val stickers = maker.works.stickers
+    val made = memes.shelf.finished + gifs.shelf.finished
+    val total = Made(stickers.size, memes.shelf.finished.size, gifs.shelf.finished.size)
+    val now = Progress(
+        (stickers.map { it.file } + made.map { it.file }).toSet(), Badge.entries.filter { it.earned(total, store.favorites.size) }.toSet(),
+    )
+    var before by remember { mutableStateOf(now) }
+    LaunchedEffect(now) {
+        soundFor(before, now)?.let(sounds::play)
+        before = now
+    }
+}
+
 @Composable
 private fun MainScreen(
     store: Store, maker: MakerModel, memes: MemeModel, gifs: GifModel, storage: StorageModel,
@@ -145,6 +166,7 @@ private fun MainScreen(
     ProblemToast(maker)
     ProblemToast(memes)
     ProblemToast(gifs)
+    WinSounds(store, maker, memes, gifs)
     LaunchedEffect(makerAsked) {
         if (makerAsked) {
             opened = listOf(Tool.StickerMaker.label)

@@ -183,6 +183,7 @@
     <string name="share_text">I make stickers, memes and GIFs with Fun Buddy!</string>
     <string name="about">About</string>
     <string name="version">Version %s</string>
+    <string name="sound_credit">Sounds made with ElevenLabs (elevenlabs.io)</string>
     <string name="font_credit">Titles use the font Baloo Da 2 by Ek Type.</string>
 
     <string name="pick_photo">Pick a Photo</string>
@@ -345,6 +346,7 @@
     <string name="gif_failed">That GIF could not be opened.</string>
 
     <string name="buzz_on_tap">Buzz on Tap</string>
+    <string name="sounds">Sounds</string>
     <string name="storage">Storage</string>
     <string name="welcome_again">Watch Intro Again</string>
     <string name="settings_app">App</string>

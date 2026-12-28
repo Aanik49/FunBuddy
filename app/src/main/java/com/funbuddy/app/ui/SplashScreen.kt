@@ -39,6 +39,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.funbuddy.app.R
+import com.funbuddy.app.Sound
 import kotlinx.coroutines.launch
 
 private const val BOUNCES = 3
@@ -51,10 +52,13 @@ fun SplashScreen(onDone: () -> Unit) {
     val height = remember { Animatable(2.2f) } // 0 = feet on the trampoline, 1 = top of a bounce
     val squash = remember { Animatable(0f) }
 
+    val landed = sounding(Sound.Splash)
+
     LaunchedEffect(Unit) {
         launch { logo.animateTo(1f, spring(0.45f, Spring.StiffnessLow)) }
         repeat(BOUNCES) { i ->
             height.animateTo(0f, tween(if (i == 0) 480 else 330, easing = FastOutLinearInEasing))
+            if (i == 0) landed()
             if (i == 0) launch { props.animateTo(1f, spring(0.5f, Spring.StiffnessLow)) }
             squash.animateTo(1f, tween(80))
             launch { squash.animateTo(0f, spring(0.35f, Spring.StiffnessMedium)) }

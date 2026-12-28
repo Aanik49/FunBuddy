@@ -35,6 +35,15 @@ class Store(context: Context) {
         prefs.edit().putBoolean("buzz", on).apply()
     }
 
+    /** Whether the app plays its short sounds. The keyboard never does. */
+    var sounds by mutableStateOf(prefs.getBoolean("sounds", true))
+        private set
+
+    fun setSounding(on: Boolean) {
+        sounds = on
+        prefs.edit().putBoolean("sounds", on).apply()
+    }
+
     fun finishOnboarding() = prefs.edit().putBoolean("onboarded", true).apply()
 
     fun toggleFavorite(id: String) {

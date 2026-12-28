@@ -30,11 +30,13 @@ import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.funbuddy.app.R
+import com.funbuddy.app.Sound
 import com.funbuddy.app.maker.Board
 import com.funbuddy.app.maker.Kind
 import com.funbuddy.app.maker.Layer
 import com.funbuddy.app.maker.Part
 import com.funbuddy.app.ui.FunColors
+import com.funbuddy.app.ui.sounding
 import kotlin.math.PI
 import kotlin.math.atan2
 import kotlin.math.cos
@@ -76,13 +78,18 @@ internal fun LayerCanvas(
     val picked = model.design.layers.find { it.id == model.selected }
     val accent = LocalAccent.current
     val below by rememberUpdatedState(ground)
+    val crumple = sounding(Sound.Delete)
+    fun delete(layer: Layer) {
+        crumple()
+        model.delete(layer)
+    }
     val actions = picked?.let { layer ->
         fun action(@StringRes name: Int, run: () -> Unit): @Composable () -> CustomAccessibilityAction = {
             CustomAccessibilityAction(stringResource(name)) { run(); true }
         }
         fun change(next: Layer) = model.change(model.design.replace(next.kept(model.height)))
         listOf(
-            action(R.string.delete) { model.delete(layer) },
+            action(R.string.delete) { delete(layer) },
             action(R.string.bigger) { change(layer.copy(scale = layer.scale * 1.2f)) },
             action(R.string.smaller) { change(layer.copy(scale = layer.scale / 1.2f)) },
             action(R.string.turn) { change(layer.copy(angle = layer.angle + 15f)) },
@@ -158,7 +165,7 @@ internal fun LayerCanvas(
                         } while (event.changes.any { it.pressed })
                         if (!moved && target == null) below?.tap(start / side)
                         else if (!moved && target != null) {
-                            if (grip == Grip.Delete) model.delete(target.layer)
+                            if (grip == Grip.Delete) delete(target.layer)
                             else if (target.layer.kind == Kind.Text && target.layer.id == before?.layer?.id) onEditText(target.layer)
                         }
                     } finally {

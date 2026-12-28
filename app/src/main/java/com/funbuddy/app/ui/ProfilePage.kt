@@ -273,6 +273,7 @@ internal fun AboutDialog(onClose: () -> Unit) {
         text = {
             Column(Modifier.heightIn(max = 320.dp).verticalScroll(rememberScrollState()), Arrangement.spacedBy(10.dp)) {
                 Text(stringResource(R.string.version, version), style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(R.string.sound_credit), style = MaterialTheme.typography.bodyLarge)
                 Text(stringResource(R.string.font_credit), style = MaterialTheme.typography.bodyLarge)
                 Text(license, style = MaterialTheme.typography.bodySmall)
             }

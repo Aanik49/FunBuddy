@@ -8,6 +8,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
 import com.funbuddy.app.R
+import com.funbuddy.app.Sound
+import com.funbuddy.app.funBuddy
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -54,6 +56,8 @@ abstract class MakerBase(app: Application) : AndroidViewModel(app) {
     // Draft writes wait their turn, so an older one never lands after a newer one or a delete.
     private val draftGate = Mutex()
     private var autosave: Job? = null
+
+    protected fun play(sound: Sound) = getApplication<Application>().funBuddy.sounds.play(sound)
 
     var busy by mutableStateOf(false)
         private set

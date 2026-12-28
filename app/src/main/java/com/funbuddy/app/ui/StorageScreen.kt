@@ -63,6 +63,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import com.funbuddy.app.R
+import com.funbuddy.app.Sound
 import com.funbuddy.app.data.StorageModel
 import com.funbuddy.app.data.Use
 import com.funbuddy.app.data.balls
@@ -188,7 +189,7 @@ private fun CleanUpDialog(use: Use, onCancel: () -> Unit, onClean: (unfinished: 
                     stringResource(if (unfinished) R.string.clean_unfinished_warning else R.string.clean_keeps),
                     style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Center,
                 )
-                OrangeButton(stringResource(R.string.clean_up_size, size(chosen)), chosen > 0) { onClean(unfinished, temporary) }
+                OrangeButton(stringResource(R.string.clean_up_size, size(chosen)), chosen > 0, onClick = sounding(Sound.Delete) { onClean(unfinished, temporary) })
                 DialogButton(R.string.cancel, onClick = onCancel)
             }
         }

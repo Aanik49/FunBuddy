@@ -14,6 +14,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import com.funbuddy.app.R
+import com.funbuddy.app.Sound
 import com.funbuddy.app.data.NAME_MAX
 import com.funbuddy.app.data.cleanName
 
@@ -41,7 +42,7 @@ fun NameDialog(@StringRes title: Int, @StringRes label: Int, current: String, on
 @Composable
 fun DeleteDialog(@StringRes title: Int, question: String, onCancel: () -> Unit, onDelete: () -> Unit) = AlertDialog(
     onDismissRequest = onCancel,
-    confirmButton = { DialogButton(R.string.delete, onClick = onDelete) },
+    confirmButton = { DialogButton(R.string.delete, onClick = sounding(Sound.Delete, onDelete)) },
     dismissButton = { DialogButton(R.string.cancel, onClick = onCancel) },
     title = { Text(stringResource(title)) },
     text = { Text(question, style = MaterialTheme.typography.bodyLarge) },

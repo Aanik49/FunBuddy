@@ -80,6 +80,7 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import com.funbuddy.app.R
+import com.funbuddy.app.Sound
 import com.funbuddy.app.data.Filter
 import kotlin.math.PI
 import kotlin.math.cos
@@ -113,7 +114,10 @@ fun LibraryPage(
     ) {
         wide("header") {
             SunHeader(title, onSettings, Modifier.bleed(Margin)) {
-                Mascot(Modifier.align(Alignment.TopEnd).offset(x = (-22).dp, y = 34.dp).width(150.dp).graphicsLayer { rotationZ = 5f })
+                Mascot(
+                    Modifier.align(Alignment.TopEnd).offset(x = (-22).dp, y = 34.dp).width(150.dp).graphicsLayer { rotationZ = 5f }
+                        .bouncyClick(sounding(Sound.Buddy)),
+                )
             }
         }
         content()

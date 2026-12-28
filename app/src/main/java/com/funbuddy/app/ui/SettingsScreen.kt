@@ -48,8 +48,10 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.funbuddy.app.R
+import com.funbuddy.app.Sound
 import com.funbuddy.app.data.StorageModel
 import com.funbuddy.app.data.Store
+import com.funbuddy.app.funBuddy
 import com.funbuddy.app.ui.keyboard.DeepGreen
 import com.funbuddy.app.ui.keyboard.keyboardOn
 import com.funbuddy.app.ui.maker.HillPage
@@ -74,20 +76,18 @@ fun SettingsScreen(
             if (keyboardOn) KeyboardOn(onKeyboard) else KeyboardOff(onKeyboard)
             Group(R.string.settings_app, 1) {
                 if (canBuzz) {
-                    SettingRow(
-                        R.drawable.ic_buzz, FunColors.Purple, R.string.buzz_on_tap,
-                        Modifier.toggleable(store.buzz, role = Role.Switch) {
-                            store.setBuzzing(it)
-                            view.buzz() // felt only when it was just switched on
-                        },
-                    ) {
-                        Switch(
-                            store.buzz, null,
-                            colors = SwitchDefaults.colors(checkedTrackColor = FunColors.Orange, uncheckedTrackColor = FunColors.Cream),
-                        )
+                    SwitchRow(R.drawable.ic_buzz, FunColors.Purple, R.string.buzz_on_tap, store.buzz) {
+                        store.setBuzzing(it)
+                        view.buzz() // felt only when it was just switched on
                     }
                     Line()
                 }
+                SwitchRow(R.drawable.ic_sound, FunColors.Crimson, R.string.sounds, store.sounds) {
+                    store.setSounding(it)
+                    view.buzz()
+                    context.funBuddy.sounds.play(Sound.Drop) // heard only when it was just switched on
+                }
+                Line()
                 SettingRow(
                     R.drawable.ic_jar, FunColors.Blue, R.string.storage,
                     detail = storage.use?.let { Formatter.formatShortFileSize(context, it.total) }, onClick = onStorage,
@@ -164,6 +164,13 @@ internal fun Line() = HorizontalDivider(Modifier.padding(horizontal = 16.dp), co
 internal fun SettingRow(@DrawableRes icon: Int, color: Color, @StringRes label: Int, detail: String? = null, onClick: () -> Unit) =
     SettingRow(icon, color, label, Modifier.clickable(role = Role.Button, onClick = buzzing(onClick)), detail) {
         Text("›", style = MaterialTheme.typography.titleLarge)
+    }
+
+/** A row that switches something on or off. */
+@Composable
+private fun SwitchRow(@DrawableRes icon: Int, color: Color, @StringRes label: Int, on: Boolean, onChange: (Boolean) -> Unit) =
+    SettingRow(icon, color, label, Modifier.toggleable(on, role = Role.Switch, onValueChange = onChange)) {
+        Switch(on, null, colors = SwitchDefaults.colors(checkedTrackColor = FunColors.Orange, uncheckedTrackColor = FunColors.Cream))
     }
 
 @Composable

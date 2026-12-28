@@ -10,6 +10,7 @@ import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import com.funbuddy.app.R
+import com.funbuddy.app.Sound
 import com.funbuddy.app.data.Creation
 import com.funbuddy.app.data.Creations
 import com.funbuddy.app.data.MySticker
@@ -169,6 +170,7 @@ abstract class ProjectModel<P : Project<P>, C : Creation>(
         val layer = next.design.layers.last()
         push(next.having(design = next.design.replace(inside(layer))))
         selected = layer.id
+        play(Sound.Drop)
     }
 
     override fun rewrite(layer: Layer, words: String) = change(design.replace(inside(layer.copy(value = words))))

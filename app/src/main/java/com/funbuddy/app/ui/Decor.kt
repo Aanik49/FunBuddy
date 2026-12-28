@@ -61,6 +61,7 @@ import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
@@ -72,6 +73,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import com.funbuddy.app.R
+import com.funbuddy.app.Sound
 import com.funbuddy.app.funBuddy
 import kotlin.math.PI
 import kotlin.math.abs
@@ -167,6 +169,16 @@ fun buzzing(action: () -> Unit): () -> Unit {
     val view = LocalView.current
     return {
         view.buzz()
+        action()
+    }
+}
+
+/** [action] with a [sound]. */
+@Composable
+fun sounding(sound: Sound, action: () -> Unit = {}): () -> Unit {
+    val sounds = LocalContext.current.funBuddy.sounds
+    return {
+        sounds.play(sound)
         action()
     }
 }
