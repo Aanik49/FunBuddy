@@ -51,9 +51,17 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.geometry.RoundRect
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.geometry.toRect
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Outline
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.PathOperation
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -66,7 +74,9 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import com.funbuddy.app.R
@@ -79,6 +89,7 @@ import kotlin.math.sin
 
 private val Margin = 18.dp
 private val AddSize = 60.dp
+internal val GridGap = 12.dp
 
 /** Frame of My Stickers, Memes and GIFs: sunny header, grid that scrolls under it, "+" button. */
 @Composable
@@ -97,8 +108,8 @@ fun LibraryPage(
         state = grid,
         // The end gap lets the last card scroll clear of both the bar and the "+" button.
         contentPadding = PaddingValues(start = Margin, end = Margin, bottom = bottomBarSpace() + AddSize),
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
-        verticalItemSpacing = 12.dp,
+        horizontalArrangement = Arrangement.spacedBy(GridGap),
+        verticalItemSpacing = GridGap,
     ) {
         wide("header") {
             SunHeader(title, onSettings, Modifier.bleed(Margin)) {
@@ -180,7 +191,7 @@ fun FilterRow(selected: Filter, onSelect: (Filter) -> Unit) =
                 Modifier
                     .selectable(on, remember { MutableInteractionSource() }, null, role = Role.Tab, onClick = buzzing { onSelect(filter) })
                     .padding(vertical = 4.dp)
-                    .background(if (on) FunColors.Red else Color(0xFFFFE4B3), CircleShape)
+                    .background(if (on) FunColors.Red else TicketColors[filter.ordinal], Ticket)
                     .padding(horizontal = 16.dp, vertical = 9.dp),
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
                 verticalAlignment = Alignment.CenterVertically,
@@ -191,6 +202,25 @@ fun FilterRow(selected: Filter, onSelect: (Filter) -> Unit) =
             }
         }
     }
+
+private val TicketColors = listOf(Color(0xFFFFC9C4), Color(0xFFFFE08A), Color(0xFFFFCBA4))
+
+/** Paper ticket: small round bites along both ends. */
+private val Ticket = object : Shape {
+    override fun createOutline(size: Size, layoutDirection: LayoutDirection, density: Density): Outline {
+        val bites = 5
+        val r = size.height / (bites * 4)
+        val holes = Path().apply {
+            repeat(bites) { i ->
+                val y = size.height * (i + 0.5f) / bites
+                addOval(Rect(Offset(0f, y), r))
+                addOval(Rect(Offset(size.width, y), r))
+            }
+        }
+        val paper = Path().apply { addRoundRect(RoundRect(size.toRect(), CornerRadius(with(density) { 4.dp.toPx() }))) }
+        return Outline.Generic(Path().apply { op(paper, holes, PathOperation.Difference) })
+    }
+}
 
 @Composable
 fun EmptyNote(filter: Filter) = Column(

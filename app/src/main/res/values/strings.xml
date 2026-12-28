@@ -46,7 +46,6 @@
     <string name="pack_buddy">Buddy Pack</string>
     <string name="pack_pets">Cute Pets</string>
     <string name="pack_words">Fun Words</string>
-    <string name="packs">Sticker Packs</string>
     <string name="all_stickers">All Stickers</string>
     <plurals name="stickers">
         <item quantity="one">%d sticker</item>
@@ -61,6 +60,7 @@
     <string name="close">Close</string>
     <string name="play">Play</string>
     <string name="pause">Pause</string>
+    <string name="next_gif">Next GIF</string>
     <string name="default_name">Buddy Fan</string>
     <string name="edit_name">Edit name</string>
     <string name="your_name">Your name</string>

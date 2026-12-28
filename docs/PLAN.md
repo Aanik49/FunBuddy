@@ -6,7 +6,7 @@
 |---|---|---|
 | 1 | Project, brand, theme, mascot | Done |
 | 2 | Splash, onboarding, home, navigation | Done. Onboarding pages 2 and 3 follow `art/mockups/onboarding_2_3.png`, approved 2026-12-28. The Home body was redesigned later from `home_body_3_ideas.png`: cards of A, My Creations on the string of B |
-| 3 | My Stickers, Memes, GIFs, Profile (UI) | Done. Follows `art/mockups/stickers_memes.png` and `gifs_profile.png`, approved 2026-12-28. Profile was redesigned later from `profile_full.png`: Buddies hold the counts, newest creations, medals with progress |
+| 3 | My Stickers, Memes, GIFs, Profile (UI) | Done. Follows `art/mockups/stickers_memes.png` and `gifs_profile.png`, approved 2026-12-28. Profile was redesigned later from `profile_full.png`: Buddies hold the counts, newest creations, medals with progress. My Stickers and Memes got new bodies later from `library_3_ideas.png`: glossy pack cards of B, taped photos of A. GIFs from `gifs_3_ideas.png`: the big TV of B, film strips and tickets of A |
 | 4 | Sticker Maker and packs, Bangla and English | Done. Follows `art/mockups/maker_start_cutout.png` and `maker_decorate_save.png`, approved 2026-12-28. The start pages of all three makers were redesigned later: cards of `maker_start_a.png`, hills of `maker_start_b.png` |
 | 5 | Sticker keyboard and setup wizard | Done. Follows `art/mockups/keyboard_setup.png` and `keyboard_chat.png`, approved 2026-12-28. The setup page was redesigned later: design B, the path, of `keyboard_setup_3_ideas.png` |
 | 6 | Meme Creator, Bangla and English | Done. Follows `art/mockups/meme_start_edit.png` and `meme_layout_ready.png`, approved 2026-12-28 |
