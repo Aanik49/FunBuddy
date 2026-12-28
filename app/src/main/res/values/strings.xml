@@ -346,7 +346,12 @@
 
     <string name="buzz_on_tap">Buzz on Tap</string>
     <string name="storage">Storage</string>
-    <string name="welcome_again">See the Welcome Again</string>
+    <string name="welcome_again">Watch Intro Again</string>
+    <string name="settings_app">App</string>
+    <string name="settings_more">More</string>
+    <string name="keyboard_pitch">Use your stickers in any chat</string>
+    <string name="keyboard_turn_on">Turn on keyboard</string>
+    <string name="keyboard_is_on">On and ready</string>
     <string name="unfinished_work">Unfinished</string>
     <string name="temporary_files">Temporary Files</string>
     <string name="clean_up">Clean Up</string>

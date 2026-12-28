@@ -5,19 +5,19 @@ import android.os.Vibrator
 import android.text.format.Formatter
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.offset
-import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -40,13 +40,18 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.funbuddy.app.R
 import com.funbuddy.app.data.StorageModel
 import com.funbuddy.app.data.Store
+import com.funbuddy.app.ui.keyboard.DeepGreen
+import com.funbuddy.app.ui.keyboard.keyboardOn
 import com.funbuddy.app.ui.maker.HillPage
 import com.funbuddy.app.ui.maker.MakerFrame
 
@@ -59,17 +64,16 @@ fun SettingsScreen(
     val context = LocalContext.current
     val shareText = stringResource(R.string.share_text)
     val canBuzz = remember { context.getSystemService(Vibrator::class.java).hasVibrator() } // most tablets cannot
+    // Android tells nobody when a keyboard is switched on or off, so look again when the user comes back.
+    val focused = LocalWindowInfo.current.isWindowFocused
+    val keyboardOn = remember(focused) { context.keyboardOn() }
     LaunchedEffect(Unit) { storage.measure() }
 
-    MakerFrame(
-        PageTitle.Settings, onBack, headerRoom = 20.dp, edgeToEdge = true,
-        headerArt = { Mascot(Modifier.align(Alignment.TopEnd).padding(end = 14.dp).offset(y = 10.dp).width(100.dp)) },
-    ) {
-        HillPage(16.dp, { BuddyHills() }) {
-            WhiteCard(Modifier.popIn(0)) {
-                SettingRow(R.drawable.ic_keys, FunColors.Green, R.string.sticker_keyboard, onClick = onKeyboard)
+    MakerFrame(PageTitle.Settings, onBack, edgeToEdge = true) {
+        HillPage(12.dp, { GearHills() }) {
+            if (keyboardOn) KeyboardOn(onKeyboard) else KeyboardOff(onKeyboard)
+            Group(R.string.settings_app, 1) {
                 if (canBuzz) {
-                    Line()
                     SettingRow(
                         R.drawable.ic_buzz, FunColors.Purple, R.string.buzz_on_tap,
                         Modifier.toggleable(store.buzz, role = Role.Switch) {
@@ -82,14 +86,14 @@ fun SettingsScreen(
                             colors = SwitchDefaults.colors(checkedTrackColor = FunColors.Orange, uncheckedTrackColor = FunColors.Cream),
                         )
                     }
+                    Line()
                 }
-                Line()
                 SettingRow(
                     R.drawable.ic_jar, FunColors.Blue, R.string.storage,
                     detail = storage.use?.let { Formatter.formatShortFileSize(context, it.total) }, onClick = onStorage,
                 )
             }
-            WhiteCard(Modifier.popIn(1)) {
+            Group(R.string.settings_more, 2) {
                 SettingRow(R.drawable.ic_share, FunColors.Pink, R.string.share_app) {
                     val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, shareText)
                     context.startActivity(Intent.createChooser(send, null))
@@ -102,6 +106,50 @@ fun SettingsScreen(
         }
     }
     if (about) AboutDialog { about = false }
+}
+
+/** Asks to switch the sticker keyboard on. */
+@Composable
+private fun KeyboardOff(onClick: () -> Unit) = Box(
+    Modifier.popIn(0).bouncyClick(onClick).fillMaxWidth().heightIn(min = 128.dp).glossy(FunColors.Green, KeyboardShade),
+) {
+    Image(painterResource(R.drawable.buddy_keyboard), null, Modifier.align(Alignment.BottomEnd).padding(end = 8.dp).height(122.dp))
+    Column(Modifier.align(Alignment.CenterStart).padding(start = 18.dp, end = 138.dp).padding(vertical = 14.dp), Arrangement.spacedBy(10.dp)) {
+        Text(stringResource(R.string.keyboard_pitch), style = MaterialTheme.typography.titleLarge, color = Color.White)
+        Text(
+            stringResource(R.string.keyboard_turn_on),
+            Modifier.background(Color.White, CircleShape).padding(horizontal = 16.dp, vertical = 6.dp),
+            style = MaterialTheme.typography.titleMedium, color = DeepGreen,
+        )
+    }
+}
+
+/** Says that the sticker keyboard is on. Still opens its page, where it can be tried. */
+@Composable
+private fun KeyboardOn(onClick: () -> Unit) = Row(
+    Modifier.popIn(0).bouncyClick(onClick).fillMaxWidth().heightIn(min = 72.dp).glossy(FunColors.Green, KeyboardShade, light = 0f, stars = false)
+        .padding(horizontal = 16.dp, vertical = 10.dp),
+    Arrangement.spacedBy(14.dp), Alignment.CenterVertically,
+) {
+    Icon(painterResource(R.drawable.ic_keys), null, Modifier.size(44.dp).background(Color.White.copy(alpha = 0.2f), CircleShape).padding(10.dp), tint = Color.White)
+    Column(Modifier.weight(1f)) {
+        Text(stringResource(R.string.sticker_keyboard), style = MaterialTheme.typography.titleMedium, color = Color.White)
+        Text(stringResource(R.string.keyboard_is_on), style = MaterialTheme.typography.bodyMedium, color = Color.White)
+    }
+    Icon(painterResource(R.drawable.ic_check), null, Modifier.size(32.dp).background(Color.White, CircleShape).padding(6.dp), tint = DeepGreen)
+}
+
+/** Dark enough for small white text on green. */
+private const val KeyboardShade = 0.3f
+
+/** A titled card. */
+@Composable
+private fun Group(@StringRes title: Int, order: Int, content: @Composable ColumnScope.() -> Unit) = Column(Modifier.popIn(order)) {
+    Text(
+        stringResource(title), Modifier.padding(start = 4.dp, bottom = 4.dp).semantics { heading() },
+        style = MaterialTheme.typography.titleMedium,
+    )
+    WhiteCard(content = content)
 }
 
 @Composable
@@ -122,7 +170,7 @@ internal fun SettingRow(@DrawableRes icon: Int, color: Color, @StringRes label: 
 private fun SettingRow(
     @DrawableRes icon: Int, color: Color, @StringRes label: Int, modifier: Modifier, detail: String? = null, end: @Composable () -> Unit,
 ) = Row(
-    modifier.fillMaxWidth().heightIn(min = 72.dp).padding(horizontal = 16.dp, vertical = 10.dp),
+    modifier.fillMaxWidth().heightIn(min = 64.dp).padding(horizontal = 16.dp, vertical = 10.dp),
     Arrangement.spacedBy(14.dp), Alignment.CenterVertically,
 ) {
     Icon(painterResource(icon), null, Modifier.size(44.dp).background(color, CircleShape).padding(10.dp), tint = Color.White)

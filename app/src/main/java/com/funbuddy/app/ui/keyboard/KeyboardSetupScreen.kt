@@ -94,17 +94,20 @@ import kotlinx.coroutines.withContext
 /** How long Buddy walks from one step to the next. */
 internal const val WALK_MS = 1500
 
-/** Smaller than on the settings page, so hills and steps fit on one screen. */
+/** Smaller than usual, so hills and steps fit on one screen. */
 private val HillBuddy = 84.dp
 
 internal enum class Setup { TurnOn, Choose, Ready }
 
+/** Whether the user has switched our keyboard on in Android, so it can be chosen in any chat. */
+internal fun Context.keyboardOn() =
+    getSystemService(InputMethodManager::class.java).enabledInputMethodList.any { it.packageName == packageName }
+
 /** What Android says about our keyboard right now. */
 private fun Context.setup(): Setup {
-    val enabled = getSystemService(InputMethodManager::class.java).enabledInputMethodList.any { it.packageName == packageName }
     val current = Settings.Secure.getString(contentResolver, Settings.Secure.DEFAULT_INPUT_METHOD).orEmpty()
     return when {
-        !enabled -> Setup.TurnOn
+        !keyboardOn() -> Setup.TurnOn
         current.substringBefore('/') != packageName -> Setup.Choose
         else -> Setup.Ready
     }

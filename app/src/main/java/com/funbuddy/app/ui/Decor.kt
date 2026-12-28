@@ -186,15 +186,15 @@ fun Modifier.bouncyClick(onClick: () -> Unit) = composed {
 
 /**
  * Shiny card in [color]: dark on the left, where the white text is, with soft circles and stars on the right. [shade] is
- * how dark; [light] is how much lighter it gets, 0 for white text that runs all the way.
+ * how dark; [light] is how much lighter it gets, 0 for white text that runs all the way. Low cards have no room for [stars].
  */
-fun Modifier.glossy(color: Color, shade: Float = 0.15f, light: Float = 0.25f) = clip(RoundedCornerShape(24.dp)).drawBehind {
+fun Modifier.glossy(color: Color, shade: Float = 0.15f, light: Float = 0.25f, stars: Boolean = true) = clip(RoundedCornerShape(24.dp)).drawBehind {
     val deep = lerp(color, Color.Black, shade)
     drawRect(Brush.horizontalGradient(0f to deep, 0.4f to deep, 1f to lerp(color, Color.White, light)))
     val mist = Color.White.copy(alpha = 0.14f)
     drawCircle(mist, 76.dp.toPx(), Offset(size.width - 34.dp.toPx(), 8.dp.toPx()))
     drawCircle(mist, 92.dp.toPx(), Offset(size.width - 84.dp.toPx(), size.height + 20.dp.toPx()))
-    for ((x, y, r) in CardStars) sparkle(Offset(size.width - x.dp.toPx(), size.height * y), r.dp.toPx(), Color.White, 0.7f)
+    if (stars) for ((x, y, r) in CardStars) sparkle(Offset(size.width - x.dp.toPx(), size.height * y), r.dp.toPx(), Color.White, 0.7f)
 }
 
 /** Distance from the right edge, height in parts of the card, size. */
@@ -255,7 +255,7 @@ fun DrawScope.hills(
  * The whole scene grows with [buddy], his width.
  */
 @Composable
-fun BuddyHills(buddy: Dp = 146.dp) {
+fun BuddyHills(buddy: Dp) {
     val up = remember { Animatable(0f) }
     var place by remember { mutableFloatStateOf(0.5f) }
     LaunchedEffect(Unit) {
@@ -348,6 +348,31 @@ fun WorkHills(color: Color, pose: Pose) {
             Modifier.offset(maxWidth * middle - buddy / 2, feet - tall).width(buddy)
                 .floating(0f, rise = if (runs) 5.dp else 0.dp, tilt = if (runs) 5f else 2f),
             pose,
+        )
+    }
+}
+
+/** Ground for the end of Settings. A small Buddy with a gear rocks on it, then hops. */
+@Composable
+fun GearHills() {
+    val time by rememberInfiniteTransition(label = "gear").animateFloat(
+        0f, 1f, infiniteRepeatable(tween(4000, easing = LinearEasing)), label = "time",
+    )
+    val sky = 64.dp
+    val ground = 72.dp + WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
+    val buddy = 86.dp
+    // Only decoration, so screen readers skip it.
+    BoxWithConstraints(Modifier.fillMaxWidth().height(sky + ground).clearAndSetSemantics { }) {
+        Canvas(Modifier.matchParentSize()) { hills(sky.toPx()) }
+        val middle = 0.76f
+        Image(
+            painterResource(R.drawable.buddy_gear), null,
+            Modifier.offset(maxWidth * middle - buddy / 2, sky + ground * dip(middle) + 12.dp - buddy).size(buddy).graphicsLayer {
+                transformOrigin = TransformOrigin(0.5f, 1f)
+                // Two swings, then four hops. Both start and end at rest, so the change does not jump.
+                val wave = sin(time * 8 * PI.toFloat())
+                if (time < 0.5f) rotationZ = 9f * wave else translationY = -10.dp.toPx() * abs(wave)
+            },
         )
     }
 }
