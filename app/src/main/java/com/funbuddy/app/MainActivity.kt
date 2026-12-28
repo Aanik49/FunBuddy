@@ -71,6 +71,8 @@ class MainActivity : ComponentActivity() {
     /** The keyboard's "Make" key asked for the Sticker Maker; false once it is open. */
     private var makerAsked by mutableStateOf(false)
 
+    override fun attachBaseContext(base: Context) = super.attachBaseContext(base.speaking(base.funBuddy.store.language))
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         // The theme is always light, so system bar icons stay dark even in system dark mode.

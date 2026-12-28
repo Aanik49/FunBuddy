@@ -51,6 +51,13 @@ android {
     buildFeatures {
         compose = true
     }
+
+    // The app has its own language choice, so every phone needs all the texts, not only those of its own language.
+    bundle {
+        language {
+            enableSplit = false
+        }
+    }
 }
 
 dependencies {

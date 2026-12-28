@@ -8,6 +8,7 @@ import android.os.Build
 import android.util.Log
 import android.view.KeyEvent
 import android.view.View
+import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.InputConnection
 import android.view.inputmethod.InputContentInfo
 import android.view.inputmethod.InputMethodManager
@@ -24,6 +25,7 @@ import androidx.lifecycle.setViewTreeLifecycleOwner
 import androidx.savedstate.SavedStateRegistryController
 import androidx.savedstate.SavedStateRegistryOwner
 import androidx.savedstate.setViewTreeSavedStateRegistryOwner
+import com.funbuddy.app.Language
 import com.funbuddy.app.MainActivity
 import com.funbuddy.app.data.STICKER_TYPE
 import com.funbuddy.app.data.Sticker
@@ -31,6 +33,7 @@ import com.funbuddy.app.data.sharePicture
 import com.funbuddy.app.data.stickerUri
 import com.funbuddy.app.data.takesStickers
 import com.funbuddy.app.funBuddy
+import com.funbuddy.app.speaking
 import com.funbuddy.app.ui.FunBuddyTheme
 import com.funbuddy.app.ui.keyboard.KeyboardPanel
 import kotlinx.coroutines.launch
@@ -50,6 +53,9 @@ class StickerKeyboard : InputMethodService(), LifecycleOwner, SavedStateRegistry
     /** The sticker the app would not take, and why. Shown as a card until answered. */
     private var refused by mutableStateOf<Pair<Sticker, Refusal>?>(null)
 
+    /** The language the panel was made in. */
+    private var language: Language? = null
+
     override fun onCreate() {
         super.onCreate()
         saved.performRestore(null)
@@ -63,7 +69,8 @@ class StickerKeyboard : InputMethodService(), LifecycleOwner, SavedStateRegistry
         }
         // Dark system buttons under the keys: the panel is always light.
         window.window?.let { WindowCompat.getInsetsController(it, it.decorView).isAppearanceLightNavigationBars = true }
-        return ComposeView(this).apply {
+        language = funBuddy.store.language
+        return ComposeView(speaking(language)).apply {
             setContent {
                 FunBuddyTheme {
                     KeyboardPanel(
@@ -81,6 +88,11 @@ class StickerKeyboard : InputMethodService(), LifecycleOwner, SavedStateRegistry
                 }
             }
         }
+    }
+
+    override fun onStartInputView(editorInfo: EditorInfo?, restarting: Boolean) {
+        super.onStartInputView(editorInfo, restarting)
+        if (language != funBuddy.store.language) setInputView(onCreateInputView())
     }
 
     // The full screen text box Android offers in landscape cannot take stickers.

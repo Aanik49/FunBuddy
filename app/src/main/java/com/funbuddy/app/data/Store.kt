@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import com.funbuddy.app.Language
 
 /** The only owner of small saved facts. Screens read the fields and call the functions. */
 class Store(context: Context) {
@@ -42,6 +43,15 @@ class Store(context: Context) {
     fun setSounding(on: Boolean) {
         sounds = on
         prefs.edit().putBoolean("sounds", on).apply()
+    }
+
+    /** Null until the user picks one: then the app follows the phone. */
+    var language = prefs.getString("language", null).let { saved -> Language.entries.find { it.code == saved } }
+        private set
+
+    fun speak(choice: Language) {
+        language = choice
+        prefs.edit().putString("language", choice.code).apply()
     }
 
     fun finishOnboarding() = prefs.edit().putBoolean("onboarded", true).apply()

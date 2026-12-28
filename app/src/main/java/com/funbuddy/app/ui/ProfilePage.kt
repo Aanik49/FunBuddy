@@ -191,7 +191,7 @@ private fun Counter(count: Int, @StringRes label: Int, @DrawableRes buddy: Int, 
                 .border(4.dp, Color.White, RoundedCornerShape(22.dp)).padding(top = 56.dp, bottom = 6.dp),
             Arrangement.spacedBy((-8).dp), Alignment.CenterHorizontally, // the font leaves much air around its lines
         ) {
-            Text("$shown", style = MaterialTheme.typography.headlineSmall, color = Color.White, maxLines = 1)
+            Text(stringResource(R.string.number, shown), style = MaterialTheme.typography.headlineSmall, color = Color.White, maxLines = 1)
             Text(stringResource(label), style = MaterialTheme.typography.titleMedium, color = Color.White, maxLines = 1)
         }
         Image(painterResource(buddy), null, Modifier.size(84.dp).floating(phase, rise = 2.dp, tilt = 2f))

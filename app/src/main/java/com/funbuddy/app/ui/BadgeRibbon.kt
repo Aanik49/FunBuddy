@@ -75,6 +75,7 @@ private fun Medal(badge: Badge, count: Int, modifier: Modifier, onClick: () -> U
                 badge.needed > 1 -> stringResource(R.string.count_of, count, badge.needed)
                 else -> stringResource(R.string.locked)
             },
+            textAlign = TextAlign.Center,
             style = MaterialTheme.typography.labelSmall.copy(fontSize = 12.sp), color = FunColors.Navy.copy(alpha = 0.7f),
         )
     }

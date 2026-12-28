@@ -3,6 +3,7 @@ package com.funbuddy.app.ui
 import android.content.Intent
 import android.os.Vibrator
 import android.text.format.Formatter
+import androidx.activity.compose.LocalActivity
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.compose.foundation.Image
@@ -18,9 +19,12 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -46,7 +50,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.funbuddy.app.Language
 import com.funbuddy.app.R
 import com.funbuddy.app.Sound
 import com.funbuddy.app.data.StorageModel
@@ -62,6 +68,7 @@ fun SettingsScreen(
     store: Store, storage: StorageModel, onBack: () -> Unit, onKeyboard: () -> Unit, onStorage: () -> Unit, onWelcome: () -> Unit,
 ) {
     var about by rememberSaveable { mutableStateOf(false) }
+    var choosing by rememberSaveable { mutableStateOf(false) }
     val view = LocalView.current
     val context = LocalContext.current
     val shareText = stringResource(R.string.share_text)
@@ -88,6 +95,8 @@ fun SettingsScreen(
                     context.funBuddy.sounds.play(Sound.Drop) // heard only when it was just switched on
                 }
                 Line()
+                SettingRow(R.drawable.ic_globe, FunColors.Orange, R.string.language, stringResource(R.string.language_name)) { choosing = true }
+                Line()
                 SettingRow(
                     R.drawable.ic_jar, FunColors.Blue, R.string.storage,
                     detail = storage.use?.let { Formatter.formatShortFileSize(context, it.total) }, onClick = onStorage,
@@ -106,7 +115,35 @@ fun SettingsScreen(
         }
     }
     if (about) AboutDialog { about = false }
+    val activity = LocalActivity.current
+    if (choosing) LanguageDialog({ choosing = false }) {
+        choosing = false
+        store.speak(it)
+        activity?.recreate() // texts and title pictures are chosen when the screen is made
+    }
 }
+
+@Composable
+private fun LanguageDialog(onClose: () -> Unit, onPick: (Language) -> Unit) = AlertDialog(
+    onDismissRequest = onClose,
+    confirmButton = { DialogButton(R.string.cancel, onClick = onClose) },
+    title = { Text(stringResource(R.string.language)) },
+    text = {
+        val current = stringResource(R.string.language_name)
+        Column(Modifier.selectableGroup(), Arrangement.spacedBy(10.dp)) {
+            for (language in Language.entries) {
+                val on = language.title == current
+                Text(
+                    language.title,
+                    Modifier.fillMaxWidth().clip(CircleShape).background(if (on) FunColors.Navy else Color.White)
+                        .selectable(on, role = Role.RadioButton, onClick = buzzing { onPick(language) }).padding(horizontal = 20.dp, vertical = 12.dp),
+                    style = MaterialTheme.typography.labelLarge, color = if (on) Color.White else FunColors.Navy, textAlign = TextAlign.Center,
+                )
+            }
+        }
+    },
+    containerColor = FunColors.Cream,
+)
 
 /** Asks to switch the sticker keyboard on. */
 @Composable

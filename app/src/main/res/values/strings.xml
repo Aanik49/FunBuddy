@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Fun Buddy</string>
+    <string name="app_name" translatable="false">Fun Buddy</string>
     <string name="mascot">Buddy, the orange Fun Buddy mascot, waving</string>
     <string name="tagline">Create · Express · Share</string>
     <string name="onboard_title">Your Creative Buddy!</string>
@@ -51,77 +51,77 @@
     <string name="pack_bhai">Bhai &amp; Cat</string>
     <string name="pack_boy">Buddy &amp; Boy</string>
     <!-- What the starter GIFs and stickers say: read aloud by TalkBack. -->
-    <string name="gif_free_tonight">রাতে ফ্রি আছো?</string>
-    <string name="gif_naughty">দুষ্টু!</string>
-    <string name="gif_heat">উফ, গরম লাগে!</string>
-    <string name="gif_body">বডি দেখছো?</string>
-    <string name="gif_caught">কট খাইছি!</string>
-    <string name="gif_dead_laughing">হাসতে হাসতে শেষ!</string>
-    <string name="gif_dance">চরম মামা!</string>
-    <string name="gif_lazy">ল্যাদ খাই</string>
-    <string name="gif_five_minutes">আর পাঁচ মিনিট…</string>
-    <string name="gif_sleepless">ঘুম আসে না…</string>
-    <string name="sticker_love_fire">তুমি তো আগুন!</string>
-    <string name="sticker_love_hmm">হুম?</string>
-    <string name="sticker_love_look">একটু দেখো না?</string>
-    <string name="sticker_love_shy">উফ!</string>
-    <string name="sticker_love_want_you">তোমাকে ইচ্ছে করছে!</string>
-    <string name="sticker_love_love_you">লাভ ইউ!</string>
-    <string name="sticker_love_crush">তুমি আমার ক্রাশ!</string>
-    <string name="sticker_love_come">আসো না?</string>
-    <string name="sticker_love_hug">ভালোবাসি তোকে!</string>
-    <string name="sticker_love_secret">চুপ! কাউকে বলোনা!</string>
-    <string name="sticker_love_seen">Seen দিয়ে গেছো!</string>
-    <string name="sticker_love_what">কী বললে?</string>
-    <string name="sticker_love_with_you">তোমার সাথে ভালো লাগে!</string>
-    <string name="sticker_love_kiss">মুআহ!</string>
-    <string name="sticker_love_okay_boss">ঠিক আছে বস!</string>
-    <string name="sticker_money_no_money">টাকা নাই!</string>
-    <string name="sticker_money_no_worry">আয় নেই, চিন্তা নাই!</string>
-    <string name="sticker_money_budget">এই মাসে বাজেট কই?</string>
-    <string name="sticker_money_savings_gone">সঞ্চয়ও গেল!</string>
-    <string name="sticker_money_empty_wallet">খালী ওয়ালেট!</string>
-    <string name="sticker_money_salary">বেতন কবে?</string>
-    <string name="sticker_money_emi">EMI আছে ভাই!</string>
-    <string name="sticker_money_crisis">ফিনান্সিয়াল ক্রাইসিস!</string>
-    <string name="sticker_money_bills">বিলই বিল!</string>
-    <string name="sticker_money_coming">টাকা আসতেছে নাকি?</string>
-    <string name="sticker_money_what_to_do">কি আর করার?</string>
-    <string name="sticker_money_savings">মাস শেষে সেভিংস?</string>
-    <string name="sticker_money_deadline">ডেডলাইন আসতেছে!</string>
-    <string name="sticker_money_budget_down">বাজেট ডাউন!</string>
-    <string name="sticker_money_save_me">বাঁচাও রে বাবা!</string>
-    <string name="sticker_bhai_boss">Bhai tumi boss!</string>
-    <string name="sticker_bhai_haha">Hahahaha!</string>
-    <string name="sticker_bhai_trouble">উফ্! কি যে ঝামেলা!</string>
-    <string name="sticker_bhai_sleep">ঘুমাই আসি…</string>
-    <string name="sticker_bhai_oh_no">আরে বাবা!</string>
-    <string name="sticker_bhai_love">ভালোবাসি!</string>
-    <string name="sticker_bhai_deal">Deal?</string>
-    <string name="sticker_bhai_chill">Arre! Chill!</string>
-    <string name="sticker_bhai_tea">Cha hobe?</string>
-    <string name="sticker_bhai_ride">Chol dost!</string>
-    <string name="sticker_bhai_peek">কি বলছেন?</string>
-    <string name="sticker_bhai_cry">Haaahh!</string>
-    <string name="sticker_bhai_legend">Legend bhai!</string>
-    <string name="sticker_bhai_food">Food please!</string>
-    <string name="sticker_bhai_dab">Dab mare dost!</string>
-    <string name="sticker_boy_haha">হাহাহা!</string>
-    <string name="sticker_boy_great">দারুণ ভাই!</string>
-    <string name="sticker_boy_love">ভালোবাসা রইল!</string>
-    <string name="sticker_boy_please">প্লিজ! দোয়া করো</string>
-    <string name="sticker_boy_what">কি বলো?</string>
-    <string name="sticker_boy_crazy">তুই তো পাগল!</string>
-    <string name="sticker_boy_angry">ধুর!</string>
-    <string name="sticker_boy_alas">আহা… কি যে করি!</string>
-    <string name="sticker_boy_good_night">গুড নাইট</string>
-    <string name="sticker_boy_tea">চা খাই!</string>
-    <string name="sticker_boy_deal">ডিল করো!</string>
-    <string name="sticker_boy_yes">চলবে!!!</string>
-    <string name="sticker_boy_love_you">লাভ ইউ!</string>
-    <string name="sticker_boy_work">উফফ… কতো কাজ!</string>
-    <string name="sticker_boy_what_now">কি হইছে?</string>
-    <string name="sticker_boy_yahoo">ইয়া হু!</string>
+    <string name="gif_free_tonight" translatable="false">রাতে ফ্রি আছো?</string>
+    <string name="gif_naughty" translatable="false">দুষ্টু!</string>
+    <string name="gif_heat" translatable="false">উফ, গরম লাগে!</string>
+    <string name="gif_body" translatable="false">বডি দেখছো?</string>
+    <string name="gif_caught" translatable="false">কট খাইছি!</string>
+    <string name="gif_dead_laughing" translatable="false">হাসতে হাসতে শেষ!</string>
+    <string name="gif_dance" translatable="false">চরম মামা!</string>
+    <string name="gif_lazy" translatable="false">ল্যাদ খাই</string>
+    <string name="gif_five_minutes" translatable="false">আর পাঁচ মিনিট…</string>
+    <string name="gif_sleepless" translatable="false">ঘুম আসে না…</string>
+    <string name="sticker_love_fire" translatable="false">তুমি তো আগুন!</string>
+    <string name="sticker_love_hmm" translatable="false">হুম?</string>
+    <string name="sticker_love_look" translatable="false">একটু দেখো না?</string>
+    <string name="sticker_love_shy" translatable="false">উফ!</string>
+    <string name="sticker_love_want_you" translatable="false">তোমাকে ইচ্ছে করছে!</string>
+    <string name="sticker_love_love_you" translatable="false">লাভ ইউ!</string>
+    <string name="sticker_love_crush" translatable="false">তুমি আমার ক্রাশ!</string>
+    <string name="sticker_love_come" translatable="false">আসো না?</string>
+    <string name="sticker_love_hug" translatable="false">ভালোবাসি তোকে!</string>
+    <string name="sticker_love_secret" translatable="false">চুপ! কাউকে বলোনা!</string>
+    <string name="sticker_love_seen" translatable="false">Seen দিয়ে গেছো!</string>
+    <string name="sticker_love_what" translatable="false">কী বললে?</string>
+    <string name="sticker_love_with_you" translatable="false">তোমার সাথে ভালো লাগে!</string>
+    <string name="sticker_love_kiss" translatable="false">মুআহ!</string>
+    <string name="sticker_love_okay_boss" translatable="false">ঠিক আছে বস!</string>
+    <string name="sticker_money_no_money" translatable="false">টাকা নাই!</string>
+    <string name="sticker_money_no_worry" translatable="false">আয় নেই, চিন্তা নাই!</string>
+    <string name="sticker_money_budget" translatable="false">এই মাসে বাজেট কই?</string>
+    <string name="sticker_money_savings_gone" translatable="false">সঞ্চয়ও গেল!</string>
+    <string name="sticker_money_empty_wallet" translatable="false">খালী ওয়ালেট!</string>
+    <string name="sticker_money_salary" translatable="false">বেতন কবে?</string>
+    <string name="sticker_money_emi" translatable="false">EMI আছে ভাই!</string>
+    <string name="sticker_money_crisis" translatable="false">ফিনান্সিয়াল ক্রাইসিস!</string>
+    <string name="sticker_money_bills" translatable="false">বিলই বিল!</string>
+    <string name="sticker_money_coming" translatable="false">টাকা আসতেছে নাকি?</string>
+    <string name="sticker_money_what_to_do" translatable="false">কি আর করার?</string>
+    <string name="sticker_money_savings" translatable="false">মাস শেষে সেভিংস?</string>
+    <string name="sticker_money_deadline" translatable="false">ডেডলাইন আসতেছে!</string>
+    <string name="sticker_money_budget_down" translatable="false">বাজেট ডাউন!</string>
+    <string name="sticker_money_save_me" translatable="false">বাঁচাও রে বাবা!</string>
+    <string name="sticker_bhai_boss" translatable="false">Bhai tumi boss!</string>
+    <string name="sticker_bhai_haha" translatable="false">Hahahaha!</string>
+    <string name="sticker_bhai_trouble" translatable="false">উফ্! কি যে ঝামেলা!</string>
+    <string name="sticker_bhai_sleep" translatable="false">ঘুমাই আসি…</string>
+    <string name="sticker_bhai_oh_no" translatable="false">আরে বাবা!</string>
+    <string name="sticker_bhai_love" translatable="false">ভালোবাসি!</string>
+    <string name="sticker_bhai_deal" translatable="false">Deal?</string>
+    <string name="sticker_bhai_chill" translatable="false">Arre! Chill!</string>
+    <string name="sticker_bhai_tea" translatable="false">Cha hobe?</string>
+    <string name="sticker_bhai_ride" translatable="false">Chol dost!</string>
+    <string name="sticker_bhai_peek" translatable="false">কি বলছেন?</string>
+    <string name="sticker_bhai_cry" translatable="false">Haaahh!</string>
+    <string name="sticker_bhai_legend" translatable="false">Legend bhai!</string>
+    <string name="sticker_bhai_food" translatable="false">Food please!</string>
+    <string name="sticker_bhai_dab" translatable="false">Dab mare dost!</string>
+    <string name="sticker_boy_haha" translatable="false">হাহাহা!</string>
+    <string name="sticker_boy_great" translatable="false">দারুণ ভাই!</string>
+    <string name="sticker_boy_love" translatable="false">ভালোবাসা রইল!</string>
+    <string name="sticker_boy_please" translatable="false">প্লিজ! দোয়া করো</string>
+    <string name="sticker_boy_what" translatable="false">কি বলো?</string>
+    <string name="sticker_boy_crazy" translatable="false">তুই তো পাগল!</string>
+    <string name="sticker_boy_angry" translatable="false">ধুর!</string>
+    <string name="sticker_boy_alas" translatable="false">আহা… কি যে করি!</string>
+    <string name="sticker_boy_good_night" translatable="false">গুড নাইট</string>
+    <string name="sticker_boy_tea" translatable="false">চা খাই!</string>
+    <string name="sticker_boy_deal" translatable="false">ডিল করো!</string>
+    <string name="sticker_boy_yes" translatable="false">চলবে!!!</string>
+    <string name="sticker_boy_love_you" translatable="false">লাভ ইউ!</string>
+    <string name="sticker_boy_work" translatable="false">উফফ… কতো কাজ!</string>
+    <string name="sticker_boy_what_now" translatable="false">কি হইছে?</string>
+    <string name="sticker_boy_yahoo" translatable="false">ইয়া হু!</string>
     <string name="all_stickers">All Stickers</string>
     <plurals name="stickers">
         <item quantity="one">%d sticker</item>
@@ -347,6 +347,9 @@
 
     <string name="buzz_on_tap">Buzz on Tap</string>
     <string name="sounds">Sounds</string>
+    <string name="language">Language</string>
+    <string name="language_name">English</string>
+    <string name="number" translatable="false">%d</string>
     <string name="storage">Storage</string>
     <string name="welcome_again">Watch Intro Again</string>
     <string name="settings_app">App</string>

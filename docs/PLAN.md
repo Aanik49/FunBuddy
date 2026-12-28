@@ -137,3 +137,7 @@ and the poses, `gif_*_words` the words. The GIF Maker starts from them with the 
 
 Page titles are pictures too (`title_*`, listed in `ui/PageTitle.kt`): Baloo Da 2 letters drawn in the style of the logo,
 because the font does not look the same on every phone. A new page needs its own picture.
+
+The app speaks English and Bangla. It follows the phone until the user picks one in Settings (`Language.kt`, saved in `Store`).
+`art/bangla/words.txt` holds the Bangla texts: `make_list.py` makes `values-bn/strings.xml` from it, `make_titles.py` draws the Bangla titles.
+Words on stickers, memes and GIFs are the same in both languages (`translatable="false"`).

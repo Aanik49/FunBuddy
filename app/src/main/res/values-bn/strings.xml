@@ -1,0 +1,318 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Made from art/bangla/words.txt by make_list.py. Change it there. -->
+<resources>
+    <!-- Welcome pages -->
+    <string name="tagline">বানাও · মজা করো · শেয়ার করো</string>
+    <string name="onboard_title">তোমার মজার বাডি!</string>
+    <string name="onboard_body">স্টিকার, মিম, জিফ আর অনেক মজার জিনিস বানাও!</string>
+    <string name="onboard_title_2">স্টিকার আর মিম বানাও!</string>
+    <string name="onboard_body_2">কয়েক ট্যাপেই তোমার ছবি হয়ে যাবে মজার কিছু।</string>
+    <string name="onboard_title_3">জিফ দিয়ে নাচিয়ে দাও!</string>
+    <string name="onboard_body_3">ছবি আর স্টিকার মিশিয়ে বানাও নড়াচড়া করা মজা।</string>
+    <string name="so_funny">সেই মজা!</string>
+    <string name="lol">হাহা</string>
+    <string name="skip">বাদ দাও</string>
+    <string name="next">পরেরটা</string>
+    <string name="get_started">শুরু করো</string>
+
+    <!-- Home and bottom bar -->
+    <string name="hello_bold">চলো বানাই</string>
+    <string name="hello_rest">দারুণ কিছু!</string>
+    <string name="sticker_maker">স্টিকার মেকার</string>
+    <string name="meme_creator">মিম মেকার</string>
+    <string name="gif_maker">জিফ মেকার</string>
+    <string name="sticker_keyboard">স্টিকার কিবোর্ড</string>
+    <string name="my_creations">আমার বানানো</string>
+    <string name="see_all">সব দেখো</string>
+    <string name="tab_home">হোম</string>
+    <string name="tab_stickers">আমার স্টিকার</string>
+    <string name="tab_memes">মিম</string>
+    <string name="tab_gifs">জিফ</string>
+    <string name="tab_profile">প্রোফাইল</string>
+    <string name="gif">জিফ</string>
+
+    <!-- My Stickers, Memes and GIFs -->
+    <string name="all_stickers">সব স্টিকার</string>
+    <plurals name="stickers">
+        <item quantity="one">%dটি স্টিকার</item>
+        <item quantity="other">%dটি স্টিকার</item>
+    </plurals>
+    <string name="pack_buddy">বাডি প্যাক</string>
+    <string name="pack_pets">কিউট পোষা</string>
+    <string name="pack_words">মজার কথা</string>
+    <string name="pack_love">ভালোবাসা</string>
+    <string name="pack_money">টাকা</string>
+    <string name="pack_bhai">ভাই আর বিড়াল</string>
+    <string name="pack_boy">বাডি আর ছেলেটা</string>
+    <string name="filter_all">সব</string>
+    <string name="filter_mine">আমার</string>
+    <string name="filter_favorites">পছন্দের</string>
+    <string name="empty_mine">এখনো কিছু বানাওনি। + চেপে প্রথমটা বানাও।</string>
+    <string name="empty_favorites">এখনো পছন্দের কিছু নেই। হার্ট চাপলে এখানে থাকবে।</string>
+    <string name="my_sticker">আমার স্টিকার</string>
+    <string name="my_meme">আমার মিম</string>
+    <string name="my_memes">আমার মিম</string>
+    <string name="my_gif">আমার জিফ</string>
+    <string name="my_gifs">আমার জিফ</string>
+
+    <!-- Profile -->
+    <string name="default_name">বাডি ফ্যান</string>
+    <string name="edit_profile">প্রোফাইল বদলাও</string>
+    <string name="pick_buddy">তোমার বাডি বেছে নাও</string>
+    <string name="your_name">তোমার নাম</string>
+    <string name="stat_stickers">স্টিকার</string>
+    <string name="latest">নতুন বানানো</string>
+    <string name="make_something">নতুন কিছু বানাও</string>
+    <string name="badges">ব্যাজ</string>
+    <string name="badge_heart">বড় মন</string>
+    <string name="badge_heart_how">৫টা পছন্দের জিনিসে হার্ট দাও।</string>
+    <string name="badge_sticker">স্টিকার স্টার</string>
+    <string name="badge_sticker_how">তোমার প্রথম স্টিকার বানাও।</string>
+    <string name="badge_meme">মিম মাস্টার</string>
+    <string name="badge_meme_how">তোমার প্রথম মিম বানাও।</string>
+    <string name="badge_gif">জিফ হিরো</string>
+    <string name="badge_gif_how">তোমার প্রথম জিফ বানাও।</string>
+    <string name="badge_king">স্টিকার কিং</string>
+    <string name="badge_king_how">১০টা স্টিকার বানাও।</string>
+    <string name="badge_legend">মজার লেজেন্ড</string>
+    <string name="badge_legend_how">সব মিলিয়ে ২৫টা স্টিকার, মিম বা জিফ বানাও।</string>
+    <string name="earned">জিতেছ!</string>
+    <string name="locked">লক করা</string>
+    <string name="count_of">%2$dটার মধ্যে %1$dটা</string>
+    <string name="next_badge">পরের ব্যাজ</string>
+    <plurals name="favorites_to_go">
+        <item quantity="one">আর %dটা হার্ট বাকি</item>
+        <item quantity="other">আর %dটা হার্ট বাকি</item>
+    </plurals>
+    <plurals name="stickers_to_go">
+        <item quantity="one">আর %dটা স্টিকার বাকি</item>
+        <item quantity="other">আর %dটা স্টিকার বাকি</item>
+    </plurals>
+    <plurals name="creations_to_go">
+        <item quantity="one">আর %dটা বানানো বাকি</item>
+        <item quantity="other">আর %dটা বানানো বাকি</item>
+    </plurals>
+    <string name="pick_favorites">পছন্দ বেছে নাও</string>
+    <string name="keep_making">বানাতে থাকো</string>
+    <string name="all_badges">সব ব্যাজ তোমার!</string>
+
+    <!-- Settings and About -->
+    <string name="settings">সেটিংস</string>
+    <string name="keyboard_pitch">যেকোনো চ্যাটে তোমার স্টিকার পাঠাও</string>
+    <string name="keyboard_turn_on">কিবোর্ড চালু করো</string>
+    <string name="keyboard_is_on">চালু আছে, রেডি</string>
+    <string name="language">ভাষা</string>
+    <string name="language_name">বাংলা</string>
+    <string name="settings_app">অ্যাপ</string>
+    <string name="buzz_on_tap">চাপলে কাঁপবে</string>
+    <string name="sounds">সাউন্ড</string>
+    <string name="storage">স্টোরেজ</string>
+    <string name="settings_more">আরও</string>
+    <string name="share_app">Fun Buddy শেয়ার করো</string>
+    <string name="share_text">আমি Fun Buddy দিয়ে স্টিকার, মিম আর জিফ বানাই!</string>
+    <string name="welcome_again">শুরুর পাতা আবার দেখো</string>
+    <string name="about">অ্যাপ সম্পর্কে</string>
+    <string name="version">ভার্সন %s</string>
+    <string name="sound_credit">সাউন্ড ElevenLabs দিয়ে বানানো (elevenlabs.io)</string>
+    <string name="font_credit">শিরোনামের ফন্ট Baloo Da 2, বানিয়েছে Ek Type।</string>
+
+    <!-- Storage -->
+    <string name="unfinished_work">অসমাপ্ত কাজ</string>
+    <string name="temporary_files">সাময়িক ফাইল</string>
+    <string name="clean_up">পরিষ্কার করো</string>
+    <string name="clean_up_size">%s পরিষ্কার করো</string>
+    <string name="all_clean">সব পরিষ্কার!</string>
+    <string name="clean_keeps">তোমার বানানো স্টিকার, মিম আর জিফ থাকবে।</string>
+    <string name="clean_unfinished_warning">অসমাপ্ত কাজ মুছলে আর ফেরত পাবে না।</string>
+    <string name="cleaned">%s পরিষ্কার হয়েছে!</string>
+    <string name="clean_failed">কিছু ফাইল মোছা যায়নি। আবার চেষ্টা করো।</string>
+
+    <!-- Sticker Maker -->
+    <string name="pick_photo">ছবি বেছে নাও</string>
+    <string name="pick_photo_body">যা খুশি কেটে নাও</string>
+    <string name="text_only">শুধু লেখা</string>
+    <string name="text_only_body">বাংলা বা ইংরেজি</string>
+    <string name="keep_going">বাকি কাজ শেষ করো</string>
+    <string name="cut_out">কেটে নাও</string>
+    <string name="lasso">ল্যাসো</string>
+    <string name="lasso_how">যেটুকু রাখতে চাও, তার চারপাশে দাগ টানো।</string>
+    <string name="tap_erase">চেপে মোছো</string>
+    <string name="tap_erase_size">কতটুকু</string>
+    <string name="eraser">ইরেজার</string>
+    <string name="restore">ফিরিয়ে আনো</string>
+    <string name="brush_size">ব্রাশের সাইজ</string>
+    <string name="decorate">সাজাও</string>
+    <string name="text">লেখা</string>
+    <string name="border">বর্ডার</string>
+    <string name="border_size">বর্ডারের সাইজ</string>
+    <string name="emoji">ইমোজি</string>
+    <string name="art">আর্ট</string>
+    <string name="decorate_empty">নিচ থেকে লেখা, ইমোজি বা আর্ট দাও।</string>
+    <string name="decorate_how">টেনে সরাও। দুই আঙুলে ছোট-বড় করো বা ঘোরাও।</string>
+    <string name="add_text">লেখা দাও</string>
+    <string name="edit_text">লেখা বদলাও</string>
+    <string name="your_words">তোমার কথা</string>
+    <string name="save_sticker">স্টিকার সেভ করো</string>
+    <string name="choose_pack">প্যাক বেছে নাও</string>
+    <string name="new_pack">নতুন প্যাক</string>
+    <string name="pack_name">প্যাকের নাম</string>
+    <string name="rename_pack">প্যাকের নাম বদলাও</string>
+    <string name="empty_pack">এই প্যাক খালি। + চেপে একটা স্টিকার বানাও।</string>
+    <string name="saved_to">%s প্যাকে সেভ হয়েছে!</string>
+
+    <!-- Meme Creator -->
+    <string name="pick_photos">ছবি বেছে নাও</string>
+    <string name="pick_photos_body">একটা থেকে চারটা ছবি</string>
+    <string name="start_with_picture">এই ছবি দিয়ে শুরু করো</string>
+    <string name="make_meme">মিম বানাও</string>
+    <string name="meme_how">ছবিতে চাপলে বড় করা বা বদলানো যায়। টেনে সরাও।</string>
+    <string name="fill_slots">+ চেপে ছবি দাও।</string>
+    <string name="layout">লেআউট</string>
+    <string name="photo">ছবি</string>
+    <string name="sticker">স্টিকার</string>
+    <string name="caption_bar">ক্যাপশন বার</string>
+    <string name="edit_caption">ক্যাপশন বদলাও</string>
+    <string name="zoom">জুম</string>
+    <string name="swap_photo">ছবি বদলাও</string>
+    <string name="photos_full">চারটার বেশি ছবি হবে না। বদলাতে একটায় চাপো।</string>
+    <string name="meme_ready">মিম রেডি!</string>
+
+    <!-- GIF Maker -->
+    <string name="pick_gif_photos_body">একটার পর একটা চলবে, ২০টা পর্যন্ত</string>
+    <string name="make_it_move">নাচিয়ে দাও</string>
+    <string name="make_gif">জিফ বানাও</string>
+    <string name="photos">ছবি</string>
+    <string name="speed">স্পিড</string>
+    <string name="back_and_forth">সামনে-পেছনে</string>
+    <string name="add_photos">ছবি দাও</string>
+    <string name="photo_order">জায়গা বদলাও</string>
+    <string name="gif_how">সরাতে বা বাদ দিতে ছবিতে চাপো।</string>
+    <string name="gif_add_how">পেছনে ছবি দিতে + চাপো।</string>
+    <string name="move_how">একটা নাচ বেছে নাও। টেনে জায়গামতো বসাও।</string>
+    <string name="move_still">স্থির</string>
+    <string name="move_bounce">লাফ</string>
+    <string name="move_wiggle">নড়াচড়া</string>
+    <string name="move_pulse">ধুকপুক</string>
+    <string name="move_sway">দোল</string>
+    <string name="gif_full">একটা জিফে ২০টা পর্যন্ত ছবি দেওয়া যায়।</string>
+    <string name="gif_ready">জিফ রেডি!</string>
+
+    <!-- Save and share -->
+    <string name="save">সেভ করো</string>
+    <string name="save_to_phone">ফোনে সেভ করো</string>
+    <string name="saved_to_phone">ফোনে সেভ হয়েছে</string>
+    <string name="saved_to_gallery">গ্যালারিতে সেভ হয়েছে</string>
+    <string name="gallery_denied">গ্যালারিতে ছবি রাখতে স্টোরেজের অনুমতি দাও।</string>
+    <string name="make_another">আরেকটা বানাও</string>
+    <string name="share">শেয়ার করো</string>
+    <string name="done">হয়ে গেছে</string>
+    <string name="cancel">বাতিল</string>
+    <string name="close">বন্ধ করো</string>
+    <string name="back">পেছনে যাও</string>
+
+    <!-- Delete questions -->
+    <string name="unfinished">অসমাপ্ত স্টিকার</string>
+    <string name="unfinished_meme">অসমাপ্ত মিম</string>
+    <string name="unfinished_gif">অসমাপ্ত জিফ</string>
+    <string name="delete">মুছে ফেলো</string>
+    <string name="delete_unfinished">অসমাপ্তটা মুছে ফেলো</string>
+    <string name="delete_draft_ask">এই অসমাপ্ত স্টিকারটা মুছবে? আর ফেরত পাবে না।</string>
+    <string name="delete_meme_draft_ask">এই অসমাপ্ত মিমটা মুছবে? আর ফেরত পাবে না।</string>
+    <string name="delete_gif_draft_ask">এই অসমাপ্ত জিফটা মুছবে? আর ফেরত পাবে না।</string>
+    <string name="delete_sticker">স্টিকার মুছে ফেলো</string>
+    <string name="delete_sticker_ask">এই স্টিকারটা মুছবে? আর ফেরত পাবে না।</string>
+    <string name="delete_meme">মিম মুছে ফেলো</string>
+    <string name="delete_meme_ask">এই মিমটা মুছবে? আর ফেরত পাবে না।</string>
+    <string name="delete_gif">জিফ মুছে ফেলো</string>
+    <string name="delete_gif_ask">এই জিফটা মুছবে? আর ফেরত পাবে না।</string>
+    <string name="delete_pack">প্যাক মুছে ফেলো</string>
+    <string name="delete_empty_pack_ask">এই খালি প্যাকটা মুছবে?</string>
+    <plurals name="delete_pack_ask">
+        <item quantity="one">এই প্যাক আর এর %dটা স্টিকার মুছবে? আর ফেরত পাবে না।</item>
+        <item quantity="other">এই প্যাক আর এর %dটা স্টিকার মুছবে? আর ফেরত পাবে না।</item>
+    </plurals>
+
+    <!-- When something goes wrong -->
+    <string name="photo_failed">ছবিটা খোলা যায়নি। অন্য একটা দিয়ে দেখো।</string>
+    <string name="draft_failed">স্টিকারটা খোলা যায়নি।</string>
+    <string name="meme_failed">মিমটা খোলা যায়নি।</string>
+    <string name="gif_failed">জিফটা খোলা যায়নি।</string>
+    <string name="save_failed">সেভ হয়নি। ফোনে জায়গা আছে কি না দেখো।</string>
+    <string name="nothing_left">ছবির কিছুই বাকি নেই। আগে একটু ফিরিয়ে আনো।</string>
+    <string name="send_failed">স্টিকারটা পাঠানো যায়নি</string>
+    <string name="send_failed_how">ফোনে জায়গা আছে কি না দেখো।</string>
+
+    <!-- Sticker keyboard -->
+    <string name="keyboard_name">Fun Buddy স্টিকার</string>
+    <string name="keyboard_kind">স্টিকার</string>
+    <string name="step_on">চালু করো</string>
+    <string name="step_on_how">Fun Buddy স্টিকার চালু করে এখানে ফিরে এসো</string>
+    <string name="step_on_button">সেটিংস খোলো</string>
+    <string name="step_choose">Fun Buddy বেছে নাও</string>
+    <string name="step_choose_how">লিস্ট থেকে বেছে নাও</string>
+    <string name="step_choose_button">বেছে নাও</string>
+    <string name="step_try">পাঠিয়ে দেখো</string>
+    <string name="step_try_how">তোমার প্রথম স্টিকার পাঠাও</string>
+    <string name="step_done">হয়ে গেছে!</string>
+    <string name="step_title">%1$d. %2$s</string>
+    <string name="keyboard_private">তুমি কী লেখো, Fun Buddy তা কখনো পড়ে না। নতুন কিবোর্ড হলে অ্যান্ড্রয়েড সবসময় এই সতর্কতা দেখায়।</string>
+    <string name="all_set">সব রেডি!</string>
+    <string name="keyboard_ready">তোমার কিবোর্ড রেডি!</string>
+    <string name="try_here">এখানে পাঠিয়ে দেখো</string>
+    <string name="try_hint">এখানে চাপো, তারপর একটা স্টিকারে চাপো</string>
+    <string name="recent">সাম্প্রতিক</string>
+    <string name="make">বানাও</string>
+    <string name="space">স্পেস</string>
+    <string name="empty_recent">তুমি যে স্টিকার পাঠাবে, তা এখানে থাকবে।</string>
+    <string name="empty_hearts">অ্যাপে হার্ট চাপলে স্টিকার এখানে থাকবে।</string>
+    <string name="empty_keyboard_pack">এই প্যাক খালি। স্টিকার দিতে বানাও চাপো।</string>
+    <string name="no_stickers_here">এই অ্যাপে স্টিকার পাঠানো যায় না</string>
+    <string name="share_instead">অন্যভাবে পাঠাবে?</string>
+    <string name="not_now">এখন না</string>
+
+    <!-- Read aloud only, for people who cannot see the screen -->
+    <string name="mascot">বাডি, Fun Buddy-র কমলা রঙের মাসকট, হাত নাড়ছে</string>
+    <string name="page_of">%2$d পাতার মধ্যে %1$d নম্বর</string>
+    <string name="favorite">পছন্দ</string>
+    <string name="play">চালাও</string>
+    <string name="pause">থামাও</string>
+    <string name="next_gif">পরের জিফ</string>
+    <string name="working">কাজ চলছে</string>
+    <string name="cut_canvas">ছবি। এক আঙুলে আঁকো, দুই আঙুলে জুম করো।</string>
+    <string name="undo">আগের মতো করো</string>
+    <string name="redo">আবার করো</string>
+    <string name="decorate_canvas">তোমার স্টিকার</string>
+    <string name="meme_canvas">তোমার মিম</string>
+    <string name="gif_canvas">তোমার জিফ</string>
+    <string name="text_color">লেখার রঙ %d</string>
+    <string name="bigger">বড় করো</string>
+    <string name="smaller">ছোট করো</string>
+    <string name="turn">ঘোরাও</string>
+    <string name="start_with">এই ছবি দিয়ে শুরু করো: %s</string>
+    <string name="grid_one">একটা ছবি</string>
+    <string name="grid_side">পাশাপাশি দুইটা ছবি</string>
+    <string name="grid_stack">ওপর-নিচে দুইটা ছবি</string>
+    <string name="grid_three">তিনটা ছবি</string>
+    <string name="grid_four">চারটা ছবি</string>
+    <string name="choose_photo">%d নম্বর ছবি বেছে নাও</string>
+    <string name="show_photo">%d নম্বর ছবি দেখাও</string>
+    <string name="remove_photo">%d নম্বর ছবি বাদ দাও</string>
+    <string name="photo_earlier">ছবি আগে নাও</string>
+    <string name="photo_later">ছবি পরে নাও</string>
+    <string name="backspace">মোছার বোতাম</string>
+    <string name="other_keyboard">অন্য কিবোর্ডে যাও</string>
+    <string name="try_got">তোমার পাঠানো স্টিকার</string>
+    <string name="art_kitten">সানগ্লাস পরা বিড়ালছানা</string>
+    <string name="art_puppy">হাসিখুশি কুকুরছানা</string>
+    <string name="art_good_vibes">গুড ভাইবস ব্যাজ</string>
+    <string name="art_jump">বাডি খুশিতে লাফাচ্ছে</string>
+    <string name="art_laugh">বাডি হাসতে হাসতে কাঁদছে</string>
+    <string name="art_cry">বাডি কাঁদছে</string>
+    <string name="art_thumbs_up">বাডি থাম্বস আপ দিচ্ছে</string>
+    <string name="art_love">বাডি হার্ট জড়িয়ে আছে</string>
+    <string name="art_sleep">বাডি ঘুমাচ্ছে</string>
+    <string name="art_lol">LOL লেখা স্পিচ বাবল</string>
+    <string name="art_flower">হাসিমুখ ফুল</string>
+    <string name="art_star">হাসিমুখ তারা</string>
+    <string name="art_waves">বাডি হাত নাড়ছে</string>
+</resources>
