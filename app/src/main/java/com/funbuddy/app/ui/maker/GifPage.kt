@@ -65,6 +65,7 @@ import com.funbuddy.app.maker.Kind
 import com.funbuddy.app.maker.Motion
 import com.funbuddy.app.maker.drawGif
 import com.funbuddy.app.ui.FunColors
+import com.funbuddy.app.ui.PageTitle
 import com.funbuddy.app.ui.PlayButton
 import com.funbuddy.app.ui.bouncyClick
 import com.funbuddy.app.ui.buzzing
@@ -107,7 +108,7 @@ internal fun GifPage(model: GifModel, stickers: List<MySticker>, onBack: () -> U
         }
     }
 
-    MakerFrame(R.string.make_gif, onBack, onNext = model::finish) {
+    MakerFrame(PageTitle.MakeGif, onBack, onNext = model::finish) {
         EditorLayout(
             room = 288.dp,
             canvas = { modifier ->

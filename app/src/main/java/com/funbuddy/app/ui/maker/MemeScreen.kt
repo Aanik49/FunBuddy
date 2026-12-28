@@ -29,6 +29,7 @@ import com.funbuddy.app.maker.MemeModel
 import com.funbuddy.app.maker.ProjectStep
 import com.funbuddy.app.ui.FileImage
 import com.funbuddy.app.ui.FunColors
+import com.funbuddy.app.ui.PageTitle
 import com.funbuddy.app.ui.Pose
 import com.funbuddy.app.ui.SceneImage
 import com.funbuddy.app.ui.bouncyClick
@@ -40,7 +41,7 @@ fun MemeScreen(model: MemeModel, stickers: List<MySticker>, onClose: () -> Unit,
     MakerSteps(model, FunColors.Crimson, onClose) { step, back ->
         when (step) {
             ProjectStep.Start -> StartPage(
-                model, R.string.meme_creator, R.string.pick_photos_body, R.string.start_with_picture, R.string.unfinished_meme,
+                model, PageTitle.MemeCreator, R.string.pick_photos_body, R.string.start_with_picture, R.string.unfinished_meme,
                 R.string.delete_meme_draft_ask, Grid.Four.slots, Pose.Picture, Pose.Laugh, back, model::pick,
             ) {
                 StarterMemes.chunked(2).forEachIndexed { i, pair ->
@@ -50,7 +51,7 @@ fun MemeScreen(model: MemeModel, stickers: List<MySticker>, onClose: () -> Unit,
                 }
             }
             ProjectStep.Edit -> MemePage(model, stickers, back)
-            ProjectStep.Ready -> ReadyPage(model, R.string.meme_ready, R.string.my_memes, R.drawable.sticker_laugh, back, onMemes) { meme, modifier ->
+            ProjectStep.Ready -> ReadyPage(model, PageTitle.MemeReady, R.string.my_memes, R.drawable.sticker_laugh, back, onMemes) { meme, modifier ->
                 FileImage(meme.file, meme.words ?: stringResource(R.string.my_meme), modifier, side = 1024)
             }
         }

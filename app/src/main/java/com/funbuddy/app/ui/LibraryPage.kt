@@ -81,11 +81,11 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import com.funbuddy.app.R
 import com.funbuddy.app.data.Filter
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
 private val Margin = 18.dp
 private val AddSize = 60.dp
@@ -94,7 +94,7 @@ internal val GridGap = 12.dp
 /** Frame of My Stickers, Memes and GIFs: sunny header, grid that scrolls under it, "+" button. */
 @Composable
 fun LibraryPage(
-    @StringRes title: Int,
+    title: PageTitle,
     @StringRes addLabel: Int,
     minCell: Dp,
     onSettings: () -> Unit,
@@ -150,18 +150,12 @@ fun Modifier.bleed(margin: Dp) = layout { measurable, constraints ->
 
 /** Yellow header that ends in the round top of the cream page. */
 @Composable
-fun SunHeader(@StringRes title: Int, onSettings: () -> Unit, modifier: Modifier = Modifier, art: @Composable BoxScope.() -> Unit) =
+fun SunHeader(title: PageTitle, onSettings: () -> Unit, modifier: Modifier = Modifier, art: @Composable BoxScope.() -> Unit) =
     Box(modifier.fillMaxWidth().clipToBounds()) {
         SunRays(Modifier.matchParentSize())
         Box(Modifier.fillMaxWidth().statusBarsPadding().height(168.dp)) {
             art()
-            OutlinedText(
-                stringResource(title),
-                MaterialTheme.typography.headlineLarge,
-                Modifier.align(Alignment.CenterStart).padding(start = Margin),
-                edge = FunColors.Navy,
-                width = 9.dp,
-            )
+            TitleArt(title, Modifier.align(Alignment.CenterStart).padding(start = 12.dp))
             SettingsButton(onSettings, Modifier.align(Alignment.TopEnd))
             Box(
                 Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(24.dp)

@@ -58,6 +58,7 @@ import com.funbuddy.app.maker.MAX_ZOOM
 import com.funbuddy.app.maker.MemeModel
 import com.funbuddy.app.maker.drawMeme
 import com.funbuddy.app.ui.FunColors
+import com.funbuddy.app.ui.PageTitle
 import com.funbuddy.app.ui.StickerImage
 import com.funbuddy.app.ui.bouncyClick
 import com.funbuddy.app.ui.buzzing
@@ -103,7 +104,7 @@ internal fun MemePage(model: MemeModel, stickers: List<MySticker>, onBack: () ->
         }
     }
 
-    MakerFrame(R.string.make_meme, onBack, onNext = model::finish, nextOn = meme.full) {
+    MakerFrame(PageTitle.MakeMeme, onBack, onNext = model::finish, nextOn = meme.full) {
         EditorLayout(
             room = 276.dp,
             canvas = { MemeCanvas(model, ground, { panel = MemePanel.Caption }, { editing = it; panel = MemePanel.Text }, it) },

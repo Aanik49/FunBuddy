@@ -22,6 +22,7 @@ import com.funbuddy.app.ui.FunColors
 import com.funbuddy.app.ui.GifBadge
 import com.funbuddy.app.ui.GifImage
 import com.funbuddy.app.ui.MovingArt
+import com.funbuddy.app.ui.PageTitle
 import com.funbuddy.app.ui.Pose
 import com.funbuddy.app.ui.bouncyClick
 import com.funbuddy.app.ui.popIn
@@ -32,7 +33,7 @@ fun GifScreen(model: GifModel, stickers: List<MySticker>, onClose: () -> Unit, o
     MakerSteps(model, FunColors.Blue, onClose) { step, back ->
         when (step) {
             ProjectStep.Start -> StartPage(
-                model, R.string.gif_maker, R.string.pick_gif_photos_body, R.string.make_it_move, R.string.unfinished_gif,
+                model, PageTitle.GifMaker, R.string.pick_gif_photos_body, R.string.make_it_move, R.string.unfinished_gif,
                 R.string.delete_gif_draft_ask, GIF_PHOTOS, Pose.Film, Pose.Run, back, model::pick,
             ) {
                 StarterGifs.chunked(2).forEachIndexed { i, pair ->
@@ -53,7 +54,7 @@ fun GifScreen(model: GifModel, stickers: List<MySticker>, onClose: () -> Unit, o
                 }
             }
             ProjectStep.Edit -> GifPage(model, stickers, back)
-            ProjectStep.Ready -> ReadyPage(model, R.string.gif_ready, R.string.my_gifs, R.drawable.sticker_jump, back, onGifs) { gif, modifier ->
+            ProjectStep.Ready -> ReadyPage(model, PageTitle.GifReady, R.string.my_gifs, R.drawable.sticker_jump, back, onGifs) { gif, modifier ->
                 Box {
                     GifImage(gif.file, gif.words ?: stringResource(R.string.my_gif), modifier)
                     GifBadge(Modifier.offset((-16).dp, (-18).dp))

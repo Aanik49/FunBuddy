@@ -11,11 +11,11 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyGridScope
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
@@ -61,8 +61,9 @@ import com.funbuddy.app.maker.MakerModel
 import com.funbuddy.app.maker.TEXT_MAX
 import com.funbuddy.app.maker.drawSticker
 import com.funbuddy.app.ui.Baloo
-import com.funbuddy.app.ui.FunColors
 import com.funbuddy.app.ui.DialogButton
+import com.funbuddy.app.ui.FunColors
+import com.funbuddy.app.ui.PageTitle
 import com.funbuddy.app.ui.bouncyClick
 import com.funbuddy.app.ui.buzzing
 import kotlin.math.max
@@ -92,7 +93,7 @@ internal fun DecoratePage(model: MakerModel, onBack: () -> Unit) {
     var bordering by rememberSaveable { mutableStateOf(false) }
     val picked = design.layers.find { it.id == model.selected }
 
-    MakerFrame(R.string.decorate, onBack, onNext = model::next, nextOn = design.layers.isNotEmpty()) {
+    MakerFrame(PageTitle.Decorate, onBack, onNext = model::next, nextOn = design.layers.isNotEmpty()) {
         EditorLayout(
             canvas = {
                 LayerCanvas(

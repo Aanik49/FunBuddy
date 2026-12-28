@@ -79,8 +79,9 @@ import com.funbuddy.app.ui.BuddyHills
 import com.funbuddy.app.ui.Confetti
 import com.funbuddy.app.ui.FunColors
 import com.funbuddy.app.ui.Mascot
-import com.funbuddy.app.ui.OutlinedText
+import com.funbuddy.app.ui.PageTitle
 import com.funbuddy.app.ui.Pose
+import com.funbuddy.app.ui.TitleArt
 import com.funbuddy.app.ui.bouncyClick
 import com.funbuddy.app.ui.maker.HillPage
 import com.funbuddy.app.ui.maker.MakerFrame
@@ -141,10 +142,7 @@ private fun Steps(setup: Setup, onClose: () -> Unit) {
         null, onClose, headerRoom = 104.dp, edgeToEdge = true,
         headerArt = {
             Mascot(Modifier.align(Alignment.TopEnd).padding(end = 18.dp).offset(y = 44.dp).width(146.dp))
-            OutlinedText(
-                stringResource(R.string.sticker_keyboard).replace(' ', '\n'), MaterialTheme.typography.headlineLarge,
-                Modifier.align(Alignment.BottomStart).padding(start = 18.dp, bottom = 28.dp), edge = FunColors.Navy, width = 9.dp,
-            )
+            TitleArt(PageTitle.StickerKeyboard, Modifier.align(Alignment.BottomStart).padding(start = 12.dp, bottom = 28.dp))
         },
     ) {
         HillPage(12.dp, { BuddyHills(HillBuddy) }) {
@@ -172,7 +170,7 @@ internal fun GreenButton(@StringRes label: Int, modifier: Modifier = Modifier, o
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun AllSet(onClose: () -> Unit) = MakerFrame(R.string.all_set, onClose, edgeToEdge = true) {
+private fun AllSet(onClose: () -> Unit) = MakerFrame(PageTitle.AllSet, onClose, edgeToEdge = true) {
     BoxWithConstraints(Modifier.windowInsetsPadding(WindowInsets.ime)) {
         val tall = maxHeight > maxWidth
         Column(

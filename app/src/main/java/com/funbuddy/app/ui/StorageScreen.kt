@@ -98,7 +98,7 @@ fun StorageScreen(model: StorageModel, makers: List<MakerBase>, onBack: () -> Un
 
     CompositionLocalProvider(LocalAccent provides FunColors.Orange) {
         Box(Modifier.fillMaxSize()) {
-            MakerFrame(R.string.storage, onBack) {
+            MakerFrame(PageTitle.Storage, onBack) {
                 BoxWithConstraints {
                     if (maxWidth > maxHeight) Row(
                         Modifier.fillMaxSize().padding(horizontal = Margin), Arrangement.spacedBy(Margin), Alignment.CenterVertically,

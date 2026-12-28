@@ -133,3 +133,6 @@ a caption, and 20 whole scenes from Gemini and the user. A scene is two files, `
 Creator can start from it without the words. The words are set in Baloo Da 2. There are 20 starter GIFs. Ten are one
 picture and a move each. Ten show four poses from Gemini in turn (`PoseGif.kt`): `gif_*` is one row with the background
 and the poses, `gif_*_words` the words. The GIF Maker starts from them with the four poses as photos, without the words. Starter memes and GIFs become real files when shared or saved.
+
+Page titles are pictures too (`title_*`, listed in `ui/PageTitle.kt`): Baloo Da 2 letters drawn in the style of the logo,
+because the font does not look the same on every phone. A new page needs its own picture.

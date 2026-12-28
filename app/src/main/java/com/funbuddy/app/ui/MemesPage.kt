@@ -54,7 +54,7 @@ fun MemesPage(store: Store, model: MemeModel, onSettings: () -> Unit, onAdd: () 
     val mine = model.shelf.finished
     val shown = visible(StarterMemes, mine, filter, store.favorites)
 
-    LibraryPage(R.string.tab_memes, R.string.meme_creator, 150.dp, onSettings, onAdd) {
+    LibraryPage(PageTitle.Memes, R.string.meme_creator, 150.dp, onSettings, onAdd) {
         wide("filters") { FilterRow(filter) { filter = it } }
         if (shown.isEmpty()) wide("empty") { EmptyNote(filter) }
         itemsIndexed(shown, key = { _, meme -> meme.id }) { i, meme ->

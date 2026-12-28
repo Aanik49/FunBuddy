@@ -63,7 +63,9 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.funbuddy.app.R
 import com.funbuddy.app.ui.FunColors
+import com.funbuddy.app.ui.PageTitle
 import com.funbuddy.app.ui.SunRays
+import com.funbuddy.app.ui.TitleArt
 import com.funbuddy.app.ui.bouncyClick
 import com.funbuddy.app.ui.buzzing
 import kotlin.math.ceil
@@ -80,7 +82,7 @@ private val ToolGrey = Color(0xFFF5F3F0)
  */
 @Composable
 internal fun MakerFrame(
-    @StringRes title: Int?,
+    title: PageTitle?,
     onBack: () -> Unit,
     onNext: (() -> Unit)? = null,
     nextOn: Boolean = true,
@@ -98,10 +100,7 @@ internal fun MakerFrame(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Box(Modifier.widthIn(min = 88.dp)) { RoundButton(R.drawable.ic_back, R.string.back, onClick = onBack) }
-                Text(
-                    title?.let { stringResource(it) }.orEmpty(), Modifier.weight(1f),
-                    style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center, maxLines = 1,
-                )
+                Box(Modifier.weight(1f), contentAlignment = Alignment.Center) { if (title != null) TitleArt(title) }
                 Box(Modifier.widthIn(min = 88.dp), contentAlignment = Alignment.CenterEnd) {
                     if (onNext != null) Text(
                         stringResource(R.string.next),

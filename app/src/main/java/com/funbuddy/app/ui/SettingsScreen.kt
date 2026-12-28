@@ -60,7 +60,7 @@ fun SettingsScreen(
     LaunchedEffect(Unit) { storage.measure() }
 
     MakerFrame(
-        R.string.settings, onBack, headerRoom = 20.dp, edgeToEdge = true,
+        PageTitle.Settings, onBack, headerRoom = 20.dp, edgeToEdge = true,
         headerArt = { Mascot(Modifier.align(Alignment.TopEnd).padding(end = 14.dp).offset(y = 10.dp).width(100.dp)) },
     ) {
         HillPage(16.dp, { BuddyHills() }) {

@@ -107,7 +107,7 @@ fun ProfilePage(
         ) {
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Box(contentAlignment = Alignment.BottomCenter) {
-                    SunHeader(R.string.tab_profile, onSettings, Modifier.padding(bottom = 48.dp)) {}
+                    SunHeader(PageTitle.Profile, onSettings, Modifier.padding(bottom = 48.dp)) {}
                     Avatar { renaming = true }
                 }
                 Column(

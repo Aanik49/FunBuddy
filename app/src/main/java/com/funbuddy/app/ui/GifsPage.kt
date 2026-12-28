@@ -73,7 +73,7 @@ fun GifsPage(store: Store, model: GifModel, onSettings: () -> Unit, onAdd: () ->
     val mine = model.shelf.finished
     val shown = visible(StarterGifs, mine, filter, store.favorites)
 
-    LibraryPage(R.string.tab_gifs, R.string.gif_maker, 150.dp, onSettings, onAdd) {
+    LibraryPage(PageTitle.Gifs, R.string.gif_maker, 150.dp, onSettings, onAdd) {
         wide("filters") { FilterRow(filter) { filter = it } }
         if (filter == Filter.All) wide("tv") { Television(StarterGifs) }
         if (shown.isEmpty()) wide("empty") { EmptyNote(filter) }

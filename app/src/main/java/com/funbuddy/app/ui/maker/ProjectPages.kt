@@ -62,6 +62,7 @@ import com.funbuddy.app.ui.Confetti
 import com.funbuddy.app.ui.DeleteDialog
 import com.funbuddy.app.ui.FunColors
 import com.funbuddy.app.ui.Mascot
+import com.funbuddy.app.ui.PageTitle
 import com.funbuddy.app.ui.Pose
 import com.funbuddy.app.ui.WorkHills
 import com.funbuddy.app.ui.bleed
@@ -97,7 +98,7 @@ internal fun MakerSteps(model: ProjectModel<*, *>, accent: Color, onClose: () ->
 @Composable
 internal fun <P : Project<P>, C : Creation> StartPage(
     model: ProjectModel<P, C>,
-    @StringRes title: Int,
+    title: PageTitle,
     @StringRes pickHow: Int,
     @StringRes startersTitle: Int,
     @StringRes unfinished: Int,
@@ -147,7 +148,7 @@ internal fun <P : Project<P>, C : Creation> StartPage(
 @Composable
 internal fun <P : Project<P>, C : Creation> ReadyPage(
     model: ProjectModel<P, C>,
-    @StringRes title: Int,
+    title: PageTitle,
     @StringRes all: Int,
     @DrawableRes buddy: Int,
     onBack: () -> Unit,

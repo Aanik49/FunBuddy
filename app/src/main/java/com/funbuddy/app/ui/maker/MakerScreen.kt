@@ -73,6 +73,7 @@ import com.funbuddy.app.ui.FileImage
 import com.funbuddy.app.ui.FunColors
 import com.funbuddy.app.ui.Mascot
 import com.funbuddy.app.ui.NameDialog
+import com.funbuddy.app.ui.PageTitle
 import com.funbuddy.app.ui.Pose
 import com.funbuddy.app.ui.StickerImage
 import com.funbuddy.app.ui.WorkHills
@@ -134,7 +135,7 @@ private fun StartPage(model: MakerModel, onBack: () -> Unit) {
     val picker = rememberLauncherForActivityResult(PickVisualMedia()) { uri -> uri?.let(model::pick) }
     var deleting by rememberSaveable { mutableStateOf<String?>(null) }
     MakerFrame(
-        R.string.sticker_maker, onBack, headerRoom = 58.dp, edgeToEdge = true,
+        PageTitle.StickerMaker, onBack, headerRoom = 58.dp, edgeToEdge = true,
         headerArt = { Mascot(Modifier.align(Alignment.TopEnd).padding(end = 26.dp).offset(y = 40.dp).width(116.dp), Pose.Scissors) },
     ) {
         HillPage(14.dp, { WorkHills(FunColors.Purple, Pose.Cut) }) {
@@ -196,7 +197,7 @@ private fun SavePage(model: MakerModel, packId: String?, onBack: () -> Unit, onS
     val savedText = stringResource(R.string.saved_to, packName(pack))
     val description = model.design.words ?: stringResource(R.string.my_sticker)
     val parts = model.parts()
-    MakerFrame(R.string.save_sticker, onBack) {
+    MakerFrame(PageTitle.SaveSticker, onBack) {
         EditorLayout(
             // The pack's color behind the sticker lets its white edge show.
             canvas = {

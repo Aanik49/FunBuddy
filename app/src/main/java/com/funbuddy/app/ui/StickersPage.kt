@@ -65,7 +65,7 @@ fun StickersPage(
     val all = works.stickers + StarterStickers
     val shown = all.filter { pack == null || it.packId == pack.id }
 
-    LibraryPage(R.string.tab_stickers, R.string.sticker_maker, 96.dp, onSettings, onAdd) {
+    LibraryPage(PageTitle.MyStickers, R.string.sticker_maker, 96.dp, onSettings, onAdd) {
         wide("packs") {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 PackCards(packs, all, pack) { onPack(if (pack == it) null else it.id) }

@@ -39,6 +39,7 @@ import com.funbuddy.app.R
 import com.funbuddy.app.maker.Cut
 import com.funbuddy.app.maker.MakerModel
 import com.funbuddy.app.ui.FunColors
+import com.funbuddy.app.ui.PageTitle
 import kotlin.math.min
 
 private enum class CutTool(@StringRes val label: Int, @DrawableRes val icon: Int) {
@@ -56,7 +57,7 @@ internal fun CutPage(model: MakerModel, onBack: () -> Unit) {
     var tool by rememberSaveable { mutableStateOf(CutTool.Lasso) }
     var brush by rememberSaveable { mutableFloatStateOf(28f) }
     var tolerance by rememberSaveable { mutableFloatStateOf(32f) }
-    MakerFrame(R.string.cut_out, onBack, onNext = model::next) {
+    MakerFrame(PageTitle.CutOut, onBack, onNext = model::next) {
         // The page still shows for a moment while it slides away after the project closed.
         if (cut != null) EditorLayout(
             canvas = { CutCanvas(cut, tool, brush, tolerance.toInt(), model::touch, it) },
