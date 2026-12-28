@@ -1,5 +1,6 @@
 package com.funbuddy.app.maker
 
+import com.funbuddy.app.data.StarterGifs
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -34,6 +35,22 @@ class GifTest {
             // Players slow down anything shorter than two hundredths.
             assertTrue(frames.all { it.hundredths >= 2 })
             assertEquals((0 until maxOf(count, 1)).toSet(), frames.map { it.moment.photo }.toSet())
+        }
+    }
+
+    @Test
+    fun poseGifsShowEveryPoseAndEndOnTheirWords() {
+        for (gif in StarterGifs.filter { it.posed }) {
+            val beats = gif.beats
+            assertEquals((0 until POSES).toSet(), beats.map { it.pose }.toSet())
+            assertTrue(beats.all { it.hundredths >= 2 })
+            assertEquals(1f, beats.last().words)
+            var start = 0f
+            for (beat in beats) {
+                assertEquals(beat, beats.at(start))
+                assertEquals(beat, beats.at(start + beat.hundredths - 0.5f + beats.loop))
+                start += beat.hundredths
+            }
         }
     }
 

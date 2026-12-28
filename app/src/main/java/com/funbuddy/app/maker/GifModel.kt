@@ -24,7 +24,10 @@ class GifModel(app: Application) :
 
     fun pick(uris: List<Uri>) = work(R.string.photo_failed) { start(GifDesign().with(readAll(uris, GIF_PHOTOS))) }
 
-    fun startWith(starter: Gif) = start(starter.design())
+    fun startWith(starter: Gif) = if (!starter.posed) start(starter.design()) else work(R.string.gif_failed) {
+        val poses = withContext(Dispatchers.IO) { getApplication<Application>().resources.poses(starter) }
+        start(GifDesign(speed = if (starter.dance) 0.65f else 0.4f).with(poses.map(::shotOf)))
+    }
 
     fun addPhotos(uris: List<Uri>) = work(R.string.photo_failed) {
         val new = readAll(uris, GIF_PHOTOS - gif.shots.size)
@@ -69,9 +72,12 @@ class GifModel(app: Application) :
 suspend fun Context.fileOf(starter: Gif): MyGif = withContext(Dispatchers.IO) {
     val file = File(sharedFolder, "${starter.id}.gif")
     if (!file.exists()) {
-        val design = starter.design()
-        val pictures = Pictures(this@fileOf)
-        file.saveWhole { writeGif(it, design, { null }, design.design.layers.map { layer -> Part(layer, pictures.of(layer)) }) }
+        if (starter.posed) file.saveWhole { resources.writePoses(it, starter) }
+        else {
+            val design = starter.design()
+            val pictures = Pictures(this@fileOf)
+            file.saveWhole { writeGif(it, design, { null }, design.design.layers.map { layer -> Part(layer, pictures.of(layer)) }) }
+        }
     }
-    MyGif(starter.id, file, null, starter.design().height)
+    MyGif(starter.id, file, null, 1f)
 }

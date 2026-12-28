@@ -128,5 +128,8 @@ Still to come from the owner: the privacy policy link. It gets its own row in `u
 Animated Buddy is code. Stickers and illustrations come from Gemini, with the app icon as reference.
 The app has 71 starter stickers in seven packs: ten from Gemini, and 61 cut from four sheets the
 user supplied (Love, Money, Bhai & Cat, Buddy & Boy). In 18 of those, wrong Bangla was set right,
-by Gemini or in Baloo Da 2. There are ten starter memes. The ten starter GIFs are
-one picture and a move each; they become real GIF files when shared or saved.
+by Gemini or in Baloo Da 2. There are 30 starter memes: ten with a sticker and
+a caption, and 20 whole scenes from Gemini and the user. A scene is two files, `meme_*` and `meme_*_words`, so the Meme
+Creator can start from it without the words. The words are set in Baloo Da 2. There are 20 starter GIFs. Ten are one
+picture and a move each. Ten show four poses from Gemini in turn (`PoseGif.kt`): `gif_*` is one row with the background
+and the poses, `gif_*_words` the words. The GIF Maker starts from them with the four poses as photos, without the words. Starter memes and GIFs become real files when shared or saved.

@@ -54,7 +54,7 @@ private val StickerArt = listOf(
     Triple(R.drawable.sticker_happy_puppy, R.string.art_puppy, Color(0xFFB98A5E)),
     Triple(R.drawable.sticker_good_vibes, R.string.art_good_vibes, Color(0xFFFFD766)),
 )
-private val Starters = (StickerArt + StarterGifs.map { Triple(it.art, it.label, Color(it.color)) }).distinctBy { it.first }
+private val Starters = (StickerArt + StarterGifs.filter { !it.posed }.map { Triple(it.art, it.label, Color(it.color)) }).distinctBy { it.first }
 
 private val Pegs = listOf(FunColors.Red, FunColors.Purple, FunColors.Green, FunColors.Blue)
 

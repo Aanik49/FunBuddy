@@ -31,6 +31,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
@@ -44,6 +45,7 @@ import com.funbuddy.app.data.StarterMemes
 import com.funbuddy.app.data.Store
 import com.funbuddy.app.data.visible
 import com.funbuddy.app.maker.MemeModel
+import com.funbuddy.app.maker.fileOf
 
 @Composable
 fun MemesPage(store: Store, model: MemeModel, onSettings: () -> Unit, onAdd: () -> Unit) {
@@ -57,6 +59,8 @@ fun MemesPage(store: Store, model: MemeModel, onSettings: () -> Unit, onAdd: () 
         if (shown.isEmpty()) wide("empty") { EmptyNote(filter) }
         itemsIndexed(shown, key = { _, meme -> meme.id }) { i, meme ->
             Box(Modifier.animateItem().popIn(i).graphicsLayer { rotationZ = Tilts[i % Tilts.size] }.floating(i * 0.37f, rise = 0.dp, tilt = 0.8f)) {
+                // A scene has words up to its top corners, so its heart goes below them.
+                val corner = if (meme is Meme && meme.scene) Modifier.align(Alignment.BottomEnd) else Modifier.align(Alignment.TopEnd).padding(top = 9.dp)
                 val tap = Modifier.padding(top = 9.dp).bouncyClick { open = meme.id }
                 when (meme) {
                     is MyMeme -> Photo(tap) {
@@ -69,12 +73,21 @@ fun MemesPage(store: Store, model: MemeModel, onSettings: () -> Unit, onAdd: () 
                     else -> Unit
                 }
                 Tape(i, Modifier.align(if (i % 2 == 0) Alignment.TopStart else Alignment.TopCenter))
-                HeartButton(meme.id in store.favorites, { store.toggleFavorite(meme.id) }, Modifier.align(Alignment.TopEnd).padding(top = 9.dp))
+                HeartButton(meme.id in store.favorites, { store.toggleFavorite(meme.id) }, corner)
             }
         }
     }
     StarterMemes.find { it.id == open }?.let { meme ->
-        Viewer(meme.id in store.favorites, { store.toggleFavorite(meme.id) }, { open = null }) { MemePhoto(meme) }
+        val context = LocalContext.current
+        val save = rememberSaver(model)
+        val share = rememberSharer(model)
+        Viewer(
+            meme.id in store.favorites, { store.toggleFavorite(meme.id) }, { open = null },
+            actions = {
+                IconTap(R.drawable.ic_share, R.string.share) { share { context.fileOf(meme) } }
+                IconTap(R.drawable.ic_download, R.string.save_to_phone) { save { context.fileOf(meme) } }
+            },
+        ) { MemePhoto(meme, big = true) }
     }
     mine.find { it.id == open }?.let { meme ->
         CreationViewer(meme, model, store, R.string.delete_meme, R.string.delete_meme_ask, { open = null }) {
@@ -96,7 +109,11 @@ private fun Photo(modifier: Modifier, content: @Composable ColumnScope.() -> Uni
 )
 
 @Composable
-private fun MemePhoto(meme: Meme, modifier: Modifier = Modifier) = Photo(modifier) {
+private fun MemePhoto(meme: Meme, modifier: Modifier = Modifier, big: Boolean = false) = Photo(modifier) {
+    if (meme.scene) {
+        SceneImage(meme, meme.caption, Modifier.fillMaxWidth().aspectRatio(1f).clip(RoundedCornerShape(4.dp)), big = big)
+        return@Photo
+    }
     Image(
         painterResource(meme.art), null,
         Modifier

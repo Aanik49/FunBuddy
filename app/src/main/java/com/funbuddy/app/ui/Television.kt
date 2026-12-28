@@ -82,7 +82,8 @@ internal fun Television(gifs: List<Gif>) = BoxWithConstraints(Modifier.fillMaxWi
                 .background(Brush.radialGradient(listOf(lerp(Color(gif.color), Color.White, 0.35f), Color(gif.color)))),
             contentAlignment = Alignment.Center,
         ) {
-            Image(
+            if (gif.posed) PoseArt(gif, Modifier.fillMaxSize()) { clock % CHANNEL * 100 }
+            else Image(
                 painterResource(gif.art), stringResource(gif.label),
                 Modifier.padding(top = 18.dp, bottom = 8.dp).fillMaxSize().moving(gif.motion) { clock / LOOP % 1f },
             )

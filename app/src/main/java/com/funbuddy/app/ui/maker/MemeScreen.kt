@@ -11,6 +11,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
@@ -29,6 +30,7 @@ import com.funbuddy.app.maker.ProjectStep
 import com.funbuddy.app.ui.FileImage
 import com.funbuddy.app.ui.FunColors
 import com.funbuddy.app.ui.Pose
+import com.funbuddy.app.ui.SceneImage
 import com.funbuddy.app.ui.bouncyClick
 import com.funbuddy.app.ui.popIn
 
@@ -57,9 +59,11 @@ fun MemeScreen(model: MemeModel, stickers: List<MySticker>, onClose: () -> Unit,
 @Composable
 private fun StarterPicture(meme: Meme, order: Int, onClick: () -> Unit) {
     val label = stringResource(R.string.start_with, meme.caption)
+    val card = Modifier.popIn(order).bouncyClick(onClick).semantics { contentDescription = label }
     val color = Color(meme.color)
-    Box(
-        Modifier.popIn(order).bouncyClick(onClick).semantics { contentDescription = label }.size(150.dp, 102.dp)
+    if (meme.scene) SceneImage(meme, null, card.size(124.dp).clip(RoundedCornerShape(20.dp)), worded = false)
+    else Box(
+        card.size(150.dp, 102.dp)
             .background(Brush.verticalGradient(listOf(lerp(color, Color.White, 0.35f), color)), RoundedCornerShape(20.dp)).padding(8.dp),
         contentAlignment = Alignment.Center,
     ) { Image(painterResource(meme.art), null) }

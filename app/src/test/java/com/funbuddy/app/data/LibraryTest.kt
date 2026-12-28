@@ -10,7 +10,7 @@ import java.io.File
 class LibraryTest {
     @Test
     fun everyStarterIsThereAndNoIdIsUsedTwice() {
-        assertEquals(listOf(71, 10, 10), listOf(StarterStickers.size, StarterMemes.size, StarterGifs.size))
+        assertEquals(listOf(71, 30, 20), listOf(StarterStickers.size, StarterMemes.size, StarterGifs.size))
         val ids = (StarterStickers + StarterMemes + StarterGifs).map { it.id }
         assertEquals(ids.size, ids.toSet().size)
         assertEquals(listOf(6, 15, 15, 15, 16, 2, 2), StarterPacks.map { pack -> StarterStickers.count { it.packId == pack.id } })

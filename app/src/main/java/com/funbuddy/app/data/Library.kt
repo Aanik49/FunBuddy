@@ -51,17 +51,31 @@ class MyMeme(override val id: String, override val file: File, override val word
     override val type get() = MEME_TYPE
 }
 
-/** A starter meme is a picture, a caption and a color; it is drawn on screen at any size. */
+/**
+ * A starter meme with a [caption]. Either [art] is one character, drawn on a [color] with the caption below it, or it is a
+ * whole square scene and [words] is a clear picture of the same size with the caption, laid over it.
+ */
 class Meme(
-    override val id: String, @DrawableRes val art: Int, val caption: String, val color: Long, val tall: Boolean = false,
-) : Item
+    override val id: String, @DrawableRes val art: Int, val caption: String, val color: Long = 0, val tall: Boolean = false,
+    @DrawableRes val words: Int = 0,
+) : Item {
+    val scene get() = words != 0
+}
 
 class MyGif(override val id: String, override val file: File, override val words: String?, override val shape: Float) : Creation {
     override val type get() = GIF_TYPE
 }
 
-/** A starter GIF: one character that moves on a flat color. It becomes a file only when it is shared or saved. */
-class Gif(override val id: String, @DrawableRes val art: Int, @StringRes val label: Int, val color: Long, val motion: Motion) : Item
+/**
+ * A starter GIF. It becomes a file only when it is shared or saved. Either one character that moves on a flat color,
+ * or one with [words]: then [art] holds a background and several poses that show in turn, see `PoseGif.kt`.
+ */
+class Gif(
+    override val id: String, @DrawableRes val art: Int, @StringRes val label: Int, val color: Long, val motion: Motion,
+    @DrawableRes val words: Int = 0, val dance: Boolean = false,
+) : Item {
+    val posed get() = words != 0
+}
 
 val StarterStickers = listOf(
     StarterSticker("sticker_jump", R.drawable.sticker_jump, R.string.art_jump, Buddy),
@@ -141,7 +155,29 @@ val StarterStickers = listOf(
 val StarterArt: Map<String, Int> =
     StarterStickers.associate { it.id to it.art } + mapOf("art_star" to R.drawable.art_star, "art_flower" to R.drawable.art_flower)
 
+private fun scene(id: String, @DrawableRes art: Int, @DrawableRes words: Int, caption: String) = Meme(id, art, caption, words = words)
+
 val StarterMemes = listOf(
+    scene("meme_no_stress", R.drawable.meme_no_stress, R.drawable.meme_no_stress_words, "প্যারা নাই, চিল!"),
+    scene("meme_jackfruit", R.drawable.meme_jackfruit, R.drawable.meme_jackfruit_words, "এত বড়! ধরবো কীভাবে?"),
+    scene("meme_less_attitude", R.drawable.meme_less_attitude, R.drawable.meme_less_attitude_words, "ভাব কম নে!"),
+    scene("meme_charger", R.drawable.meme_charger, R.drawable.meme_charger_words, "আস্তে ঢোকাও, ভেঙে যাবে!"),
+    scene("meme_mind_blown", R.drawable.meme_mind_blown, R.drawable.meme_mind_blown_words, "মাথা নষ্ট মামা!"),
+    scene("meme_more_chili", R.drawable.meme_more_chili, R.drawable.meme_more_chili_words, "ঝাল বেশি দেন মামা!"),
+    scene("meme_motorbike", R.drawable.meme_motorbike, R.drawable.meme_motorbike_words, "একবারে হয় না, আবার করো!"),
+    scene("meme_work_tomorrow", R.drawable.meme_work_tomorrow, R.drawable.meme_work_tomorrow_words, "কাজ কাল করবো!"),
+    scene("meme_umbrella", R.drawable.meme_umbrella, R.drawable.meme_umbrella_words, "কাছে আসো, ভিজে যাবা!"),
+    scene("meme_bus", R.drawable.meme_bus, R.drawable.meme_bus_words, "আরেকটু ভিতরে যান ভাই!"),
+    scene("meme_gossip", R.drawable.meme_gossip, R.drawable.meme_gossip_words, "মামা, কাহিনি কী?"),
+    scene("meme_needle", R.drawable.meme_needle, R.drawable.meme_needle_words, "ফুটো পাচ্ছি না!"),
+    scene("meme_no_food", R.drawable.meme_no_food, R.drawable.meme_no_food_words, "খাবার কই?"),
+    scene("meme_tyre", R.drawable.meme_tyre, R.drawable.meme_tyre_words, "জোরে চাপ দাও, শক্ত হচ্ছে না!"),
+    scene("meme_pointless", R.drawable.meme_pointless, R.drawable.meme_pointless_words, "হুদাই!"),
+    scene("meme_power_cut", R.drawable.meme_power_cut, R.drawable.meme_power_cut_words, "কারেন্ট গেছে, এবার কী করি?"),
+    scene("meme_empty_wallet", R.drawable.meme_empty_wallet, R.drawable.meme_empty_wallet_words, "বেতন শেষ, মাস বাকি!"),
+    scene("meme_banana", R.drawable.meme_banana, R.drawable.meme_banana_words, "কলা ছোট, কিন্তু মিষ্টি!"),
+    scene("meme_stuck", R.drawable.meme_stuck, R.drawable.meme_stuck_words, "চিপায় পড়ছি!"),
+    scene("meme_hot_tea", R.drawable.meme_hot_tea, R.drawable.meme_hot_tea_words, "গরম গরম না হলে মজা নাই!"),
     Meme("meme_monday", R.drawable.sticker_sleep, "MONDAY MOOD", 0xFF8FB8FF),
     Meme("meme_cool", R.drawable.sticker_cool_kitten, "TOO COOL", 0xFFFFC928, tall = true),
     Meme("meme_weekend", R.drawable.sticker_happy_puppy, "WEEKEND!", 0xFF7BD389, tall = true),
@@ -154,7 +190,20 @@ val StarterMemes = listOf(
     Meme("meme_main", R.drawable.art_star, "MAIN CHARACTER", 0xFF8E6BE8, tall = true),
 )
 
+private fun poses(id: String, @DrawableRes art: Int, @DrawableRes words: Int, @StringRes label: Int, color: Long, dance: Boolean = false) =
+    Gif(id, art, label, color, Motion.Bounce, words, dance)
+
 val StarterGifs = listOf(
+    poses("gif_free_tonight", R.drawable.gif_free_tonight, R.drawable.gif_free_tonight_words, R.string.gif_free_tonight, 0xFF4A2A9C),
+    poses("gif_naughty", R.drawable.gif_naughty, R.drawable.gif_naughty_words, R.string.gif_naughty, 0xFFFFA8CD),
+    poses("gif_heat", R.drawable.gif_heat, R.drawable.gif_heat_words, R.string.gif_heat, 0xFFFFAF62),
+    poses("gif_body", R.drawable.gif_body, R.drawable.gif_body_words, R.string.gif_body, 0xFFFF8E5C),
+    poses("gif_caught", R.drawable.gif_caught, R.drawable.gif_caught_words, R.string.gif_caught, 0xFF4C469F),
+    poses("gif_dead_laughing", R.drawable.gif_dead_laughing, R.drawable.gif_dead_laughing_words, R.string.gif_dead_laughing, 0xFF8CD8FF),
+    poses("gif_dance", R.drawable.gif_dance, R.drawable.gif_dance_words, R.string.gif_dance, 0xFFC662DC, dance = true),
+    poses("gif_lazy", R.drawable.gif_lazy, R.drawable.gif_lazy_words, R.string.gif_lazy, 0xFF9CE2C0),
+    poses("gif_five_minutes", R.drawable.gif_five_minutes, R.drawable.gif_five_minutes_words, R.string.gif_five_minutes, 0xFFC1E7FF),
+    poses("gif_sleepless", R.drawable.gif_sleepless, R.drawable.gif_sleepless_words, R.string.gif_sleepless, 0xFF3D3A87),
     Gif("gif_jump", R.drawable.sticker_jump, R.string.art_jump, 0xFF35B2F2, Motion.Bounce),
     Gif("gif_laugh", R.drawable.sticker_laugh, R.string.art_laugh, 0xFFF76CAE, Motion.Wiggle),
     Gif("gif_kitten", R.drawable.sticker_cool_kitten, R.string.art_kitten, 0xFF45C878, Motion.Sway),

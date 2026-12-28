@@ -90,7 +90,7 @@ data class GifDesign(
     }
 }
 
-/** A starter GIF as a project, to change or to write to a file. */
+/** A starter GIF of one moving character as a project, to change or to write to a file. */
 fun Gif.design() = GifDesign(
     ground = color.toInt(),
     design = Design(listOf(Layer(1, Kind.Art, StarterArt.entries.first { it.value == art }.key, scale = 1.7f, motion = motion)), border = 0f),

@@ -22,8 +22,10 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -36,7 +38,10 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.TransformOrigin
+import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -53,7 +58,12 @@ import com.funbuddy.app.data.Store
 import com.funbuddy.app.data.visible
 import com.funbuddy.app.maker.GifModel
 import com.funbuddy.app.maker.Motion
+import com.funbuddy.app.maker.at
+import com.funbuddy.app.maker.beats
+import com.funbuddy.app.maker.drawBeat
 import com.funbuddy.app.maker.fileOf
+import com.funbuddy.app.maker.loop
+import com.funbuddy.app.maker.picture
 import kotlin.math.roundToInt
 
 @Composable
@@ -105,8 +115,8 @@ fun GifsPage(store: Store, model: GifModel, onSettings: () -> Unit, onAdd: () ->
 
 @Composable
 private fun GifCard(gif: Gif) = Box(Modifier.fillMaxWidth().aspectRatio(1f)) {
-    MovingArt(gif, Modifier.fillMaxSize(), 22.dp)
-    GifBadge()
+    MovingArt(gif, Modifier.fillMaxSize(), 22.dp, big = true)
+    if (!gif.posed) GifBadge() // it would hide the words
 }
 
 /**
@@ -126,12 +136,35 @@ private fun Modifier.filmStrip() = drawBehind {
     }
 }.padding(start = 15.dp, end = 15.dp, top = 6.dp)
 
-/** A starter GIF drawn by the app, without a file. */
+/** A starter GIF drawn by the app, without a file. A [big] one has twice the pixels each way. */
 @Composable
-internal fun MovingArt(gif: Gif, modifier: Modifier, room: Dp, corner: Dp = 22.dp) =
-    Box(modifier.background(Color(gif.color), RoundedCornerShape(corner)).padding(room), contentAlignment = Alignment.Center) {
+internal fun MovingArt(gif: Gif, modifier: Modifier, room: Dp, corner: Dp = 22.dp, big: Boolean = false) =
+    if (gif.posed) {
+        val loop = gif.beats.loop
+        val time = rememberInfiniteTransition(label = "poses").animateFloat(
+            0f, loop.toFloat(), infiniteRepeatable(tween(loop * 10, easing = LinearEasing)), label = "time",
+        )
+        PoseArt(gif, modifier.clip(RoundedCornerShape(corner)), big) { time.value }
+    } else Box(modifier.background(Color(gif.color), RoundedCornerShape(corner)).padding(room), contentAlignment = Alignment.Center) {
         Image(painterResource(gif.art), stringResource(gif.label), Modifier.fillMaxSize().moving(gif.motion))
     }
+
+/** A pose GIF as it is at [time], in hundredths of a second. */
+@Composable
+internal fun PoseArt(gif: Gif, modifier: Modifier, big: Boolean = false, time: () -> Float) {
+    val resources = LocalContext.current.resources
+    val shrink = if (big) 1 else 2
+    val row = loaded("${gif.id}:$shrink") { resources.picture(gif.art, shrink) }
+    val words = loaded("${gif.id}:words:$shrink") { resources.picture(gif.words, shrink) }
+    val label = stringResource(gif.label)
+    // Changes a few times a second, so the picture is not drawn again for every step of the clock.
+    val beat by remember(gif) { derivedStateOf { gif.beats.at(time()) } }
+    Canvas(modifier.background(Color(gif.color)).semantics { contentDescription = label }) {
+        if (row != null && words != null) drawIntoCanvas {
+            it.nativeCanvas.drawBeat(row.asAndroidBitmap(), words.asAndroidBitmap(), beat, size.width, size.height)
+        }
+    }
+}
 
 /** Repeats [motion] for ever, from the lower edge, as finished GIFs do. */
 @Composable

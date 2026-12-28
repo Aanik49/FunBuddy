@@ -251,8 +251,24 @@ fun renderMeme(meme: MemeDesign, photo: (String) -> Bitmap?, bar: Bitmap?, parts
     Bitmap.createBitmap(width, (width * meme.height).roundToInt().coerceAtLeast(1), Bitmap.Config.ARGB_8888)
         .also { Canvas(it).drawMeme(meme, photo, bar, parts, width.toFloat()) }
 
+/** A whole-scene starter meme, with its words if [worded]. A bigger [shrink], a power of two, makes it smaller. */
+fun scenePicture(resources: Resources, meme: Meme, worded: Boolean = true, shrink: Int = 1): Bitmap {
+    val options = BitmapFactory.Options().apply {
+        inMutable = true
+        inSampleSize = shrink
+    }
+    val picture = BitmapFactory.decodeResource(resources, meme.art, options)
+    if (worded) {
+        val words = BitmapFactory.decodeResource(resources, meme.words, options)
+        Canvas(picture).drawBitmap(words, 0f, 0f, plain)
+        words.recycle()
+    }
+    return picture
+}
+
 /** A starter meme's picture without its words, as a photo to begin from. */
 fun starterPicture(resources: Resources, meme: Meme): Bitmap {
+    if (meme.scene) return scenePicture(resources, meme, worded = false)
     val side = 1080
     val picture = Bitmap.createBitmap(side, side, Bitmap.Config.ARGB_8888)
     val color = meme.color.toInt()

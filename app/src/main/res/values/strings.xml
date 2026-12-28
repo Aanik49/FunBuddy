@@ -50,7 +50,17 @@
     <string name="pack_money">Money</string>
     <string name="pack_bhai">Bhai &amp; Cat</string>
     <string name="pack_boy">Buddy &amp; Boy</string>
-    <!-- What the stickers say: read aloud by TalkBack. -->
+    <!-- What the starter GIFs and stickers say: read aloud by TalkBack. -->
+    <string name="gif_free_tonight">রাতে ফ্রি আছো?</string>
+    <string name="gif_naughty">দুষ্টু!</string>
+    <string name="gif_heat">উফ, গরম লাগে!</string>
+    <string name="gif_body">বডি দেখছো?</string>
+    <string name="gif_caught">কট খাইছি!</string>
+    <string name="gif_dead_laughing">হাসতে হাসতে শেষ!</string>
+    <string name="gif_dance">চরম মামা!</string>
+    <string name="gif_lazy">ল্যাদ খাই</string>
+    <string name="gif_five_minutes">আর পাঁচ মিনিট…</string>
+    <string name="gif_sleepless">ঘুম আসে না…</string>
     <string name="sticker_love_fire">তুমি তো আগুন!</string>
     <string name="sticker_love_hmm">হুম?</string>
     <string name="sticker_love_look">একটু দেখো না?</string>
