@@ -126,5 +126,7 @@ Still to come from the owner: the privacy policy link. It gets its own row in `u
 ## Art
 
 Animated Buddy is code. Stickers and illustrations come from Gemini, with the app icon as reference.
-Ten starter stickers and ten starter memes are in the app. The ten starter GIFs are
+The app has 71 starter stickers in seven packs: ten from Gemini, and 61 cut from four sheets the
+user supplied (Love, Money, Bhai & Cat, Buddy & Boy). In 18 of those, wrong Bangla was set right,
+by Gemini or in Baloo Da 2. There are ten starter memes. The ten starter GIFs are
 one picture and a move each; they become real GIF files when shared or saved.

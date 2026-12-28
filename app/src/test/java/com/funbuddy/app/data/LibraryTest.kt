@@ -9,10 +9,11 @@ import java.io.File
 
 class LibraryTest {
     @Test
-    fun thereAreTenStartersOfEachKindAndNoIdIsUsedTwice() {
-        assertEquals(listOf(10, 10, 10), listOf(StarterStickers.size, StarterMemes.size, StarterGifs.size))
+    fun everyStarterIsThereAndNoIdIsUsedTwice() {
+        assertEquals(listOf(71, 10, 10), listOf(StarterStickers.size, StarterMemes.size, StarterGifs.size))
         val ids = (StarterStickers + StarterMemes + StarterGifs).map { it.id }
         assertEquals(ids.size, ids.toSet().size)
+        assertEquals(listOf(6, 15, 15, 15, 16, 2, 2), StarterPacks.map { pack -> StarterStickers.count { it.packId == pack.id } })
     }
 
     @Test
