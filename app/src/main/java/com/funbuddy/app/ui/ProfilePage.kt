@@ -52,7 +52,6 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -260,24 +259,3 @@ private fun MakeDialog(onClose: () -> Unit, onTool: (Tool) -> Unit) = AlertDialo
     },
     containerColor = FunColors.Cream,
 )
-
-@Composable
-internal fun AboutDialog(onClose: () -> Unit) {
-    val context = LocalContext.current
-    val version = remember { context.packageManager.getPackageInfo(context.packageName, 0).versionName.orEmpty() }
-    val license = remember { context.resources.openRawResource(R.raw.baloo_da_2_license).bufferedReader().use { it.readText() } }
-    AlertDialog(
-        onDismissRequest = onClose,
-        confirmButton = { DialogButton(R.string.close, onClick = onClose) },
-        icon = { Image(painterResource(R.drawable.logo), stringResource(R.string.app_name), Modifier.width(150.dp)) },
-        text = {
-            Column(Modifier.heightIn(max = 320.dp).verticalScroll(rememberScrollState()), Arrangement.spacedBy(10.dp)) {
-                Text(stringResource(R.string.version, version), style = MaterialTheme.typography.titleMedium)
-                Text(stringResource(R.string.sound_credit), style = MaterialTheme.typography.bodyLarge)
-                Text(stringResource(R.string.font_credit), style = MaterialTheme.typography.bodyLarge)
-                Text(license, style = MaterialTheme.typography.bodySmall)
-            }
-        },
-        containerColor = FunColors.Cream,
-    )
-}

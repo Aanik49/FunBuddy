@@ -3,6 +3,7 @@ package com.funbuddy.app.ui
 import android.content.Intent
 import android.os.Vibrator
 import android.text.format.Formatter
+import android.widget.Toast
 import androidx.activity.compose.LocalActivity
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
@@ -43,6 +44,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.res.painterResource
@@ -63,14 +65,17 @@ import com.funbuddy.app.ui.keyboard.keyboardOn
 import com.funbuddy.app.ui.maker.HillPage
 import com.funbuddy.app.ui.maker.MakerFrame
 
+private const val PrivacyPolicy = "https://infinitedotlabs.com/privacy-policy"
+
 @Composable
 fun SettingsScreen(
     store: Store, storage: StorageModel, onBack: () -> Unit, onKeyboard: () -> Unit, onStorage: () -> Unit, onWelcome: () -> Unit,
 ) {
-    var about by rememberSaveable { mutableStateOf(false) }
     var choosing by rememberSaveable { mutableStateOf(false) }
     val view = LocalView.current
     val context = LocalContext.current
+    val links = LocalUriHandler.current
+    val version = remember { context.packageManager.getPackageInfo(context.packageName, 0).versionName.orEmpty() }
     val shareText = stringResource(R.string.share_text)
     val canBuzz = remember { context.getSystemService(Vibrator::class.java).hasVibrator() } // most tablets cannot
     // Android tells nobody when a keyboard is switched on or off, so look again when the user comes back.
@@ -110,11 +115,20 @@ fun SettingsScreen(
                 Line()
                 SettingRow(R.drawable.ic_star, FunColors.Sun, R.string.welcome_again, onClick = onWelcome)
                 Line()
-                SettingRow(R.drawable.ic_info, FunColors.Navy, R.string.about) { about = true }
+                SettingRow(R.drawable.ic_shield, FunColors.Navy, R.string.privacy_policy) {
+                    try {
+                        links.openUri(PrivacyPolicy)
+                    } catch (_: IllegalArgumentException) { // no browser on this phone
+                        Toast.makeText(context, PrivacyPolicy, Toast.LENGTH_LONG).show()
+                    }
+                }
             }
+            Text(
+                stringResource(R.string.version, version), Modifier.fillMaxWidth(),
+                style = MaterialTheme.typography.bodyMedium, color = FunColors.Navy.copy(alpha = 0.7f), textAlign = TextAlign.Center,
+            )
         }
     }
-    if (about) AboutDialog { about = false }
     val activity = LocalActivity.current
     if (choosing) LanguageDialog({ choosing = false }) {
         choosing = false

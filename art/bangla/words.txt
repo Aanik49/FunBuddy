@@ -77,7 +77,7 @@ creations_to_go = আর %dটা বানানো বাকি
 pick_favorites = পছন্দ বেছে নাও
 keep_making = বানাতে থাকো
 all_badges = সব ব্যাজ তোমার!
-# Settings and About
+# Settings
 settings = সেটিংস
 keyboard_pitch = যেকোনো চ্যাটে তোমার স্টিকার পাঠাও
 keyboard_turn_on = কিবোর্ড চালু করো
@@ -92,10 +92,8 @@ settings_more = আরও
 share_app = Fun Buddy শেয়ার করো
 share_text = আমি Fun Buddy দিয়ে স্টিকার, মিম আর জিফ বানাই!
 welcome_again = শুরুর পাতা আবার দেখো
-about = অ্যাপ সম্পর্কে
+privacy_policy = প্রাইভেসি পলিসি
 version = ভার্সন %s
-sound_credit = সাউন্ড ElevenLabs দিয়ে বানানো (elevenlabs.io)
-font_credit = শিরোনামের ফন্ট Baloo Da 2, বানিয়েছে Ek Type।
 # Storage
 unfinished_work = অসমাপ্ত কাজ
 temporary_files = সাময়িক ফাইল

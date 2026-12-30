@@ -181,10 +181,8 @@
     <string name="all_badges">You won every badge!</string>
     <string name="share_app">Share Fun Buddy</string>
     <string name="share_text">I make stickers, memes and GIFs with Fun Buddy!</string>
-    <string name="about">About</string>
+    <string name="privacy_policy">Privacy Policy</string>
     <string name="version">Version %s</string>
-    <string name="sound_credit">Sounds made with ElevenLabs (elevenlabs.io)</string>
-    <string name="font_credit">Titles use the font Baloo Da 2 by Ek Type.</string>
 
     <string name="pick_photo">Pick a Photo</string>
     <string name="pick_photo_body">Cut out anything you like</string>

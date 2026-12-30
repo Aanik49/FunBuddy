@@ -11,17 +11,16 @@
 | 5 | Sticker keyboard and setup wizard | Done. Follows `art/mockups/keyboard_setup.png` and `keyboard_chat.png`, approved 2026-12-28. The setup page was redesigned later: design B, the path, of `keyboard_setup_3_ideas.png` |
 | 6 | Meme Creator, Bangla and English | Done. Follows `art/mockups/meme_start_edit.png` and `meme_layout_ready.png`, approved 2026-12-28 |
 | 7 | GIF Maker and export, Bangla and English | Done, without video and trim as decided. Follows `art/mockups/gif_start_trim.png` (start only), `gif_photos_text.png` and `gif_speed_ready.png`, approved 2026-12-28 |
-| 8 | Settings, storage, polish | Done, without a privacy page: a link to the privacy policy comes later. Follows `art/mockups/settings_storage.png` and `cleanup_privacy.png` (Clean Up only), approved 2026-12-28 |
+| 8 | Settings, storage, polish | Done. The privacy policy is a link to the website. Follows `art/mockups/settings_storage.png` and `cleanup_privacy.png` (Clean Up only), approved 2026-12-28 |
 | 9 | Testing and release APK | Not started |
 
 Rule: a page without a mock is discussed before it is designed.
 
-Still to come from the owner: the privacy policy link. It gets its own row in `ui/SettingsScreen.kt`.
 
 ## UI system
 
 - One fixed light theme. Colors, type and nothing else live in `ui/Theme.kt`.
-- Titles and buttons use Baloo Da 2, body text the system font. The license ships in the About dialog.
+- Titles and buttons use Baloo Da 2, body text the system font. The license is inside the font file, and in `docs/baloo_da_2_license.txt`.
 - Yellow is the stage, cream is the page, navy is text. Red marks the main action and the selected tab.
 - Each tool keeps one color everywhere: Sticker Maker purple, Keyboard green, Memes crimson, GIFs blue.
 - Corners: 20 to 26 dp on cards and tiles, full round on buttons. Page margin 18 dp, gap 12 dp.

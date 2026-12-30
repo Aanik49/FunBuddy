@@ -96,7 +96,7 @@
     <string name="keep_making">বানাতে থাকো</string>
     <string name="all_badges">সব ব্যাজ তোমার!</string>
 
-    <!-- Settings and About -->
+    <!-- Settings -->
     <string name="settings">সেটিংস</string>
     <string name="keyboard_pitch">যেকোনো চ্যাটে তোমার স্টিকার পাঠাও</string>
     <string name="keyboard_turn_on">কিবোর্ড চালু করো</string>
@@ -111,10 +111,8 @@
     <string name="share_app">Fun Buddy শেয়ার করো</string>
     <string name="share_text">আমি Fun Buddy দিয়ে স্টিকার, মিম আর জিফ বানাই!</string>
     <string name="welcome_again">শুরুর পাতা আবার দেখো</string>
-    <string name="about">অ্যাপ সম্পর্কে</string>
+    <string name="privacy_policy">প্রাইভেসি পলিসি</string>
     <string name="version">ভার্সন %s</string>
-    <string name="sound_credit">সাউন্ড ElevenLabs দিয়ে বানানো (elevenlabs.io)</string>
-    <string name="font_credit">শিরোনামের ফন্ট Baloo Da 2, বানিয়েছে Ek Type।</string>
 
     <!-- Storage -->
     <string name="unfinished_work">অসমাপ্ত কাজ</string>
