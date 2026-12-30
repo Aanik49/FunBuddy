@@ -12,16 +12,20 @@ import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -164,7 +168,7 @@ private fun KeyboardCard(onTool: (Tool) -> Unit) {
 @Composable
 private fun Header(onSettings: () -> Unit) = Box(Modifier.fillMaxWidth().clipToBounds()) {
     SunRays(Modifier.matchParentSize())
-    Box(Modifier.fillMaxWidth().statusBarsPadding().height(224.dp)) {
+    Box(Modifier.fillMaxWidth().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top)).height(224.dp)) {
         Mascot(Modifier.align(Alignment.TopEnd).offset(x = (-14).dp, y = 34.dp).width(178.dp).bouncyClick(sounding(Sound.Buddy)))
         Canvas(Modifier.matchParentSize()) {
             val hill = Path().apply {

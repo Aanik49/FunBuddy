@@ -29,8 +29,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsTopHeight
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -137,14 +137,14 @@ fun Modifier.floating(phase: Float, rise: Dp = 7.dp, tilt: Float = 6f) = compose
     }
 }
 
-/** Strip behind the clock, so a page that scrolled past its header stays readable up there. */
+/** Strip beside the camera hole, so a page that scrolled past its header stays readable up there. */
 @Composable
 fun StatusStrip(show: Boolean, color: Color = FunColors.Cream) {
     val alpha by animateFloatAsState(if (show) 1f else 0f, label = "strip")
     Box(
         Modifier
             .fillMaxWidth()
-            .windowInsetsTopHeight(WindowInsets.statusBars)
+            .windowInsetsTopHeight(WindowInsets.safeDrawing)
             .graphicsLayer { this.alpha = alpha }
             .background(color),
     )

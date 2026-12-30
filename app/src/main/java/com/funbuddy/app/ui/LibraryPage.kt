@@ -16,15 +16,19 @@ import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.staggeredgrid.LazyStaggeredGridScope
 import androidx.compose.foundation.lazy.staggeredgrid.LazyVerticalStaggeredGrid
 import androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridCells
@@ -157,7 +161,7 @@ fun Modifier.bleed(margin: Dp) = layout { measurable, constraints ->
 fun SunHeader(title: PageTitle, onSettings: () -> Unit, modifier: Modifier = Modifier, art: @Composable BoxScope.() -> Unit) =
     Box(modifier.fillMaxWidth().clipToBounds()) {
         SunRays(Modifier.matchParentSize())
-        Box(Modifier.fillMaxWidth().statusBarsPadding().height(168.dp)) {
+        Box(Modifier.fillMaxWidth().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top)).height(168.dp)) {
             art()
             TitleArt(title, Modifier.align(Alignment.CenterStart).padding(start = 12.dp))
             SettingsButton(onSettings, Modifier.align(Alignment.TopEnd))

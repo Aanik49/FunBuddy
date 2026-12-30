@@ -33,6 +33,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
 import com.funbuddy.app.data.Badge
 import com.funbuddy.app.data.Made
 import com.funbuddy.app.data.StorageModel
@@ -78,6 +81,11 @@ class MainActivity : ComponentActivity() {
         // The theme is always light, so system bar icons stay dark even in system dark mode.
         val bars = SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
         enableEdgeToEdge(bars, bars)
+        // The phone's top bar stays away; a swipe down from the top shows it for a moment.
+        WindowCompat.getInsetsController(window, window.decorView).run {
+            systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+            hide(WindowInsetsCompat.Type.statusBars())
+        }
         val store = funBuddy.store
         if (savedInstanceState == null) makerAsked = intent.getBooleanExtra(OPEN_MAKER, false)
         setContent {

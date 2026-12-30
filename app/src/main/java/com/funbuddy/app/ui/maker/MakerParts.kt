@@ -24,7 +24,6 @@ import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
@@ -93,7 +92,7 @@ internal fun MakerFrame(
 ) = Column(Modifier.fillMaxSize().background(FunColors.Cream)) {
     Box(Modifier.fillMaxWidth().clipToBounds()) {
         SunRays(Modifier.matchParentSize())
-        Box(Modifier.fillMaxWidth().statusBarsPadding().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))) {
+        Box(Modifier.fillMaxWidth().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal))) {
             headerArt()
             Row(
                 Modifier.fillMaxWidth().padding(horizontal = 12.dp).padding(top = 4.dp, bottom = 26.dp + headerRoom).heightIn(min = 52.dp),
